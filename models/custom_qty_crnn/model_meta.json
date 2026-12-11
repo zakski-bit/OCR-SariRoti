@@ -1,0 +1,93 @@
+{
+  "status": "completed",
+  "active": true,
+  "trained_at": "2026-11-27 11:04:27",
+  "split_mode": "doc_group_split",
+  "num_samples": 588,
+  "train_count": 323,
+  "val_count": 144,
+  "test_count": 121,
+  "epochs": 45,
+  "final_loss": 0.1137,
+  "train_exact_acc": 0.9412,
+  "train_cer": 0.0335,
+  "val_exact_acc": 0.8958,
+  "val_cer": 0.0637,
+  "test_exact_acc": 0.9669,
+  "test_cer": 0.0289,
+  "high_conf_precision": 0.9826,
+  "top_confusions": [
+    {
+      "gt": "74",
+      "pred": "47",
+      "count": 1
+    },
+    {
+      "gt": "90",
+      "pred": "8",
+      "count": 1
+    },
+    {
+      "gt": "4",
+      "pred": "1",
+      "count": 1
+    },
+    {
+      "gt": "46",
+      "pred": "40",
+      "count": 1
+    }
+  ],
+  "duration_sec": 171.24,
+  "backend": "PyTorch-SVTR-Adapter-CRNN-CPU",
+  "history": [
+    {
+      "epoch": 38,
+      "loss": 0.1086,
+      "val_exact_acc": 0.8889,
+      "val_cer": 0.0671
+    },
+    {
+      "epoch": 39,
+      "loss": 0.1204,
+      "val_exact_acc": 0.8889,
+      "val_cer": 0.0671
+    },
+    {
+      "epoch": 40,
+      "loss": 0.1141,
+      "val_exact_acc": 0.8819,
+      "val_cer": 0.0706
+    },
+    {
+      "epoch": 41,
+      "loss": 0.1082,
+      "val_exact_acc": 0.8889,
+      "val_cer": 0.0671
+    },
+    {
+      "epoch": 42,
+      "loss": 0.1063,
+      "val_exact_acc": 0.8889,
+      "val_cer": 0.0671
+    },
+    {
+      "epoch": 43,
+      "loss": 0.1226,
+      "val_exact_acc": 0.8889,
+      "val_cer": 0.0671
+    },
+    {
+      "epoch": 44,
+      "loss": 0.1159,
+      "val_exact_acc": 0.8889,
+      "val_cer": 0.0671
+    },
+    {
+      "epoch": 45,
+      "loss": 0.1137,
+      "val_exact_acc": 0.8819,
+      "val_cer": 0.0706
+    }
+  ]
+}

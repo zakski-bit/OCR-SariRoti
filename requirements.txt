@@ -1,0 +1,22 @@
+# Backend (Python 3.10+)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.0
+numpy>=1.26
+opencv-python>=4.9
+Pillow>=10.0
+onnxruntime>=1.17
+rapidocr-onnxruntime>=1.3
+openpyxl>=3.1
+# Opsional: Intel OpenVINO untuk OCR lebih cepat
+# rapidocr-openvino
+# Opsional: PostgreSQL
+# psycopg2-binary>=2.9
+# Hanya untuk training / self-learning (tidak perlu untuk menjalankan server)
+# torch>=2.2
+# torchvision>=0.17
+# onnx>=1.16
+# Tes
+pytest>=8.0
+httpx>=0.27

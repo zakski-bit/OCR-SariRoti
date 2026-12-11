@@ -1,0 +1,55 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ===== Runtime data / database / logs =====
+*.db
+*.sqlite
+*.sqlite3
+*.log
+audit_trail.jsonl
+server_linux.log
+server_win.log
+server_win.err.log
+
+# ===== Large generated / dataset directories =====
+dataset/
+assets/crops/
+assets/uploads/
+_backup_pre_patch/
+
+# ===== Frontend =====
+frontend/node_modules/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ===== Android build artifacts =====
+android-c50h/app/build/
+android-c50h/build/
+android-c50h/.gradle/
+android-c50h/.kotlin/
+android-c50h/local.properties
+android-c50h/captures/
+*.apk
+*.aab
+*.dex
+
+# ===== Diagnostics / scratch files =====
+_diag_*
+_tall_out.txt
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

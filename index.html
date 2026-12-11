@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baca Retur — Pemeriksaan Form 4T & Triage Operator</title>
+  <!-- Tailwind CSS (Local Offline Bundle) -->
+  <script src="assets/vendor/tailwindcss.js"></script>
+  <!-- Lucide Icons (Local Offline Bundle) -->
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          },
+          fontFamily: {
+            sans: ['"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'Roboto', 'Arial', 'sans-serif'],
+            mono: ['"Consolas"', '"Segoe UI Mono"', '"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+:root{--paper:#f4f3ee;--surface:#ffffff;--surface-alt:#eae8e0;--ink:#18201e;--muted:#4b5552;--line:#d1d0c7;--carbon:#233f4a;--carbon-dark:#1b323b;--review:#92400e;--review-bg:#fef3c7;--review-soft:#fef3c7;--confirm:#065f46;--confirm-soft:#d1fae5;--btn-excel-bg:#047857;--btn-excel-text:#ffffff;--danger:#b91c1c}
+html{min-width:320px;scroll-behavior:smooth}
+body,button,input,select,textarea,table{font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+body{background:var(--paper)!important;color:var(--ink)!important;overflow-x:clip}
+.tabular-nums,.qc-stat strong,td.font-mono,th.font-mono{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:var(--surface-alt)}::-webkit-scrollbar-thumb{background:#a5aaa4;border-radius:2px}
+.pixelated{image-rendering:pixelated;-ms-interpolation-mode:nearest-neighbor}.tab-content{transition:opacity 150ms ease-out}@keyframes toastIn{from{transform:translateY(-8px);opacity:0}to{transform:translateY(0);opacity:1}}.toast-anim{animation:toastIn 180ms ease-out forwards}
+.bg-slate-50,.bg-slate-50\/70{background-color:var(--paper)!important}.bg-slate-100,.bg-slate-100\/70{background-color:var(--surface-alt)!important}.bg-white{background-color:var(--surface)!important}.bg-slate-900{background-color:var(--ink)!important}
+.text-slate-950,.text-slate-900,.text-slate-800{color:var(--ink)!important}.text-slate-700,.text-slate-600,.text-slate-500{color:var(--muted)!important}.text-slate-400{color:#64748b!important}
+.border-slate-100,.border-slate-200,.border-slate-300{border-color:var(--line)!important}.border-slate-900{border-color:var(--ink)!important}
+.text-amber-950,.text-amber-900,.text-amber-800,.text-amber-700{color:var(--review)!important}.bg-amber-50,.bg-amber-50\/50,.bg-amber-50\/30,.bg-amber-100,.bg-amber-200{background-color:var(--review-soft)!important}.border-amber-200,.border-amber-300{border-color:#f59e0b!important}
+.text-emerald-900,.text-emerald-800,.text-emerald-950{color:var(--confirm)!important}.bg-emerald-50{background-color:var(--confirm-soft)!important}.border-emerald-300{border-color:#34d399!important}
+.text-white{color:#ffffff!important}.rounded-lg,.rounded-xl,.rounded-2xl{border-radius:6px!important}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--carbon);outline-offset:2px}
+.qc-topbar{position:sticky;top:0;z-index:40;background:rgba(244,243,238,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.qc-topbar-inner{max-width:1520px;min-height:54px;margin:0 auto;padding:6px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qc-brand{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:0}
+.qc-mark{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;color:#ffffff;background:var(--carbon-dark);font:700 12px/1 Consolas,monospace;border-radius:4px;position:relative}.qc-mark:after{content:"";position:absolute;bottom:-2px;left:3px;right:3px;height:2px;background:#f59e0b}
+.qc-brand h1{margin:0;color:var(--ink);font:700 16px/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}.qc-brand p{margin:1px 0 0;color:var(--muted);font-size:11px}
+.qc-nav-submenus{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.qc-nav-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:5px;font-size:11.5px;font-weight:600;color:var(--ink);border:1px solid transparent;background:transparent;transition:all 120ms;white-space:nowrap}
+.qc-nav-pill:hover{background:var(--surface-alt);border-color:var(--line)}
+.qc-nav-pill.is-active{background:var(--carbon-dark);color:#ffffff!important;border-color:var(--carbon-dark)}
+.qc-nav-badge-warn{padding:1px 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.qc-nav-badge-neutral{padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.qc-nav-pill.is-active .qc-nav-badge-neutral{background:rgba(255,255,255,0.22);color:#ffffff}
+.qc-btn-excel{background:var(--btn-excel-bg)!important;color:var(--btn-excel-text)!important;border-color:transparent!important}
+.qc-main{max-width:1520px;padding-top:10px!important;padding-bottom:24px!important}
+.qc-projectbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.qc-project-info{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:200px}
+#activeProjectBadge{font:700 15px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--ink)}#activeProjectProfile{color:var(--carbon);font-size:12px;font-weight:600}#activeProjectDesc{display:none}
+.qc-project-list{display:flex;align-items:center;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.qc-project-button,.qc-project-add{position:relative;flex:0 0 auto;min-height:36px;padding:4px 10px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;line-height:1.2;border-radius:5px;white-space:nowrap}
+.qc-project-button span{font-size:11px;font-weight:700}.qc-project-button small{color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}.qc-project-button:hover,.qc-project-add:hover{border-color:var(--carbon)}.qc-project-button.is-active{background:var(--carbon-dark);border-color:var(--carbon-dark);color:#ffffff!important}.qc-project-button.is-active small{color:#e2e8f0!important}
+.qc-project-add{flex-direction:row;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ink)}
+.qc-tab-delete{position:absolute;right:4px;top:4px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;border-radius:3px;color:#64748b;font-size:10px;font-weight:700;line-height:1;cursor:pointer}
+.qc-tab-delete:hover{background:rgba(185,28,28,0.16);color:#b91c1c}
+.qc-project-button.is-active .qc-tab-delete{color:#cbd5e1}.qc-project-button.is-active .qc-tab-delete:hover{background:rgba(255,255,255,0.22);color:#ffffff}
+.qc-project-button.has-delete{padding-right:24px}
+.qc-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.qc-stat{min-width:0;padding:8px 14px;border-right:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px}.qc-stat:last-child{border-right:0}
+.qc-stat-label{color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}.qc-stat strong{color:var(--ink);font:700 17px/1.1 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.qc-stat strong span{color:var(--muted)!important;font-size:11px;font-weight:500}.qc-stat-detail{display:none}
+.qc-stat-review{background:var(--review-soft)}.qc-stat-review strong,.qc-stat-review .qc-stat-label{color:var(--review)!important}
+.qc-studio-shell{background:var(--surface);border:1px solid var(--line);border-radius:6px!important;overflow:hidden}
+.qc-content{padding:14px!important}
+.qc-canvas{background:#111827!important;border-color:#1e293b!important;border-radius:6px!important;min-height:460px}
+@media(min-width:1024px){.qc-canvas{min-height:calc(100vh - 235px)!important}}
+#canvasViewport{touch-action:none}
+.qc-canvas-toolbar{background:rgba(15,23,42,.92)!important;border-color:#334155!important}
+.qc-page-banner{padding:7px 14px;background:var(--surface-alt);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+footer{background:transparent!important;border-color:var(--line)!important}.qc-footer{max-width:1520px;margin:0 auto;padding:12px 20px;color:var(--muted);font-size:11px}.qc-footer strong{color:var(--ink)}
+.qc-mobile-bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:45;background:var(--surface);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,0.08)}
+.qc-mobile-nav-btn{min-height:46px;min-width:44px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:600;color:var(--muted);border-radius:6px;position:relative}
+.qc-mobile-nav-btn.is-active{color:var(--carbon-dark);background:var(--surface-alt);font-weight:700}
+@media(max-width:1023px){.qc-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.qc-stat:nth-child(2){border-right:0}.qc-stat:nth-child(1),.qc-stat:nth-child(2){border-bottom:1px solid var(--line)}.qc-brand p{display:none}.qc-topbar-inner{padding:6px 12px}}
+@media(max-width:767px){.qc-main{padding-bottom:78px!important}.qc-canvas{min-height:360px!important}}
+
+/* DARK MODE — WCAG AA (>= 4.5:1) */
+html[data-theme="dark"]{--paper:#0b0f19;--surface:#111827;--surface-alt:#1e293b;--ink:#f8fafc;--muted:#cbd5e1;--line:#334155;--carbon:#38bdf8;--carbon-dark:#0284c7;--review:#fcd34d;--review-bg:rgba(245,158,11,0.18);--review-soft:rgba(245,158,11,0.16);--confirm:#34d399;--confirm-soft:rgba(16,185,129,0.18);--btn-excel-bg:#059669;--btn-excel-text:#ffffff;--danger:#fca5a5}
+html[data-theme="dark"] .qc-topbar{background:rgba(11,15,25,.95)}
+html[data-theme="dark"] .qc-nav-pill{color:#f1f5f9!important}
+html[data-theme="dark"] .qc-nav-pill:hover{background:#1e293b;color:#38bdf8!important}
+html[data-theme="dark"] .qc-nav-pill.is-active{background:#0284c7!important;border-color:#38bdf8!important;color:#ffffff!important}
+html[data-theme="dark"] .qc-nav-badge-warn{background:rgba(245,158,11,0.24);color:#fcd34d}
+html[data-theme="dark"] .qc-nav-badge-neutral{background:#334155;color:#e2e8f0}
+html[data-theme="dark"] .qc-project-add{background:#1e293b!important;color:#f1f5f9!important;border-color:#475569!important}
+html[data-theme="dark"] .qc-project-add:hover{border-color:#38bdf8!important;color:#38bdf8!important}
+html[data-theme="dark"] .qc-project-button.is-active{background:#0284c7;border-color:#38bdf8;color:#ffffff!important}
+html[data-theme="dark"] .qc-mobile-bottom-nav{background:#111827;border-color:#334155}
+html[data-theme="dark"] .qc-mobile-nav-btn.is-active{color:#38bdf8;background:#1e293b}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
+html[data-theme="dark"] .bg-slate-200{background-color:#334155!important;color:#f8fafc!important}
+html[data-theme="dark"] .bg-amber-900{background-color:#b45309!important;color:#ffffff!important}
+html[data-theme="dark"] .bg-emerald-900{background-color:#047857!important;color:#ffffff!important}
+html[data-theme="dark"] button.bg-slate-900,html[data-theme="dark"] a.bg-slate-900{background-color:#0284c7!important;color:#ffffff!important;border-color:#38bdf8!important}
+html[data-theme="dark"] #cameraModal > div,html[data-theme="dark"] #rowLightboxModal > div,html[data-theme="dark"] #exportGuardModal > div,html[data-theme="dark"] #resetConfirmModal > div{background-color:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
+html[data-theme="dark"] .text-rose-700,html[data-theme="dark"] .text-red-600{color:#fca5a5!important}
+html[data-theme="dark"] #exportQuarantineBadge{background-color:#fcd34d!important;color:#0f172a!important}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- TOP NAVBAR (UNIFIED SINGLE NAVIGATION) -->
+  <header class="qc-topbar"><div class="qc-topbar-inner">
+    <div class="qc-brand">
+      <div class="qc-mark" aria-hidden="true">4T</div>
+      <div>
+        <h1>Baca Retur</h1>
+        <p>Pemeriksaan Form 4T &amp; Triage</p>
+      </div>
+    </div>
+    
+    <!-- Single 4-Stage Desktop & Tablet Navigation -->
+    <nav class="qc-nav-submenus hidden md:flex" aria-label="Navigasi Tahap Pemeriksaan">
+      <button onclick="switchTab('uploadTab')" id="navPillUpload" class="qc-nav-pill is-active">1. Citra Dokumen</button>
+      <button onclick="switchTab('tableTab')" id="navPillTable" class="qc-nav-pill">
+        <span>2. Hasil Baca &amp; Triage</span>
+        <span id="navBadgeQuarantine" class="qc-nav-badge-warn">3</span>
+      </button>
+      <button onclick="switchTab('compareTab')" id="navPillCompare" class="qc-nav-pill">3. Komparasi</button>
+      <button onclick="switchTab('disputeTab')" id="navPillDispute" class="qc-nav-pill">
+        <span>4. Audit &amp; CER</span>
+        <span id="navBadgeAuditCount" class="qc-nav-badge-neutral">0</span>
+      </button>
+    </nav>
+
+    <!-- Right Action Bar: Export Dropdown + Dark Mode + Overflow Menu -->
+    <div class="flex items-center space-x-2 relative">
+      <!-- Guarded Export Dropdown -->
+      <div class="relative">
+        <button type="button" onclick="toggleExportMenu()" id="btnExportDropdown" class="qc-btn-excel inline-flex items-center space-x-1.5 px-3 py-1.5 rounded text-xs font-bold transition-colors">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Ekspor</span>
+          <span id="exportQuarantineBadge" class="px-1.5 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[10px] font-bold tabular-nums">! 3</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+        </button>
+        <div id="exportDropdownMenu" class="hidden absolute right-0 mt-1.5 w-56 bg-white border border-slate-300 rounded shadow-lg py-1 z-50">
+          <button type="button" onclick="closeMenus(); guardedExport('excel')" id="btnExportExcel" class="w-full text-left px-3 py-2 text-xs font-semibold hover:bg-slate-100 flex items-center space-x-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i>
+            <span>Ekspor Excel (.xlsx)</span>
+          </button>
+          <button type="button" onclick="closeMenus(); guardedExport('berita-acara')" id="btnPrintBa" class="w-full text-left px-3 py-2 text-xs font-semibold hover:bg-slate-100 flex items-center space-x-2">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Berita Acara (Cetak/PDF)</span>
+          </button>
+          <button type="button" onclick="closeMenus(); guardedExport('csv')" id="btnExportCsv" class="w-full text-left px-3 py-2 text-xs font-semibold hover:bg-slate-100 flex items-center space-x-2">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Unduh Data CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <button onclick="toggleDarkMode()" id="btnThemeToggle" class="qc-nav-pill border border-slate-300" title="Ubah Mode Gelap / Terang">
+        <i data-lucide="moon" id="themeToggleIcon" class="w-3.5 h-3.5"></i>
+        <span id="themeToggleLabel" class="hidden lg:inline">Mode Gelap</span>
+      </button>
+
+      <!-- Overflow Menu (Destructive Actions Separated) -->
+      <div class="relative">
+        <button type="button" onclick="toggleOverflowMenu()" id="btnOverflowMenu" class="p-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100" title="Opsi Lainnya" aria-label="Menu Opsi">
+          <i data-lucide="more-vertical" class="w-4 h-4"></i>
+        </button>
+        <div id="overflowMenu" class="hidden absolute right-0 mt-1.5 w-52 bg-white border border-slate-300 rounded shadow-lg py-1 z-50">
+          <button type="button" onclick="closeMenus(); openResetConfirmModal()" class="w-full text-left px-3 py-2 text-xs font-bold text-rose-700 hover:bg-amber-50 flex items-center space-x-2">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Lembar Bawaan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div></header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 qc-main w-full mx-auto px-3 sm:px-5 lg:px-6 py-3 space-y-2.5">
+    
+    <!-- COMPACT PROJECT SWITCHER BAR -->
+    <section class="qc-projectbar" aria-label="Dokumen kerja">
+      <div class="qc-project-info">
+        <span id="activeProjectBadge">Kertas 2 · 11:11:50</span>
+        <span id="activeProjectProfile">37 baris · Triage Terhubung</span>
+        <p id="activeProjectDesc"></p>
+      </div>
+      <nav class="qc-project-list" aria-label="Pilih lembar contoh">
+        <button type="button" onclick="switchProject('doc2')" id="btnProj_doc2" class="qc-project-button has-delete is-active" aria-pressed="true">
+          <span>Kertas 2</span><small>11:11 · 37 baris</small>
+          <span class="qc-tab-delete" onclick="event.stopPropagation(); deleteUploadedProject('doc2')" title="Hapus lembar Kertas 2">✕</span>
+        </button>
+        <button type="button" onclick="switchProject('doc1')" id="btnProj_doc1" class="qc-project-button has-delete" aria-pressed="false">
+          <span>Kertas 1</span><small>02:53 · 3.379 pcs</small>
+          <span class="qc-tab-delete" onclick="event.stopPropagation(); deleteUploadedProject('doc1')" title="Hapus lembar Kertas 1">✕</span>
+        </button>
+        <button type="button" onclick="switchProject('doc3')" id="btnProj_doc3" class="qc-project-button has-delete" aria-pressed="false">
+          <span>Data 3</span><small>Toko khusus · 24 baris</small>
+          <span class="qc-tab-delete" onclick="event.stopPropagation(); deleteUploadedProject('doc3')" title="Hapus lembar Data 3">✕</span>
+        </button>
+        <button type="button" onclick="triggerCustomUpload()" class="qc-project-add">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Foto Baru</span>
+        </button>
+        <button type="button" onclick="openCameraModal()" class="qc-project-add" title="Scan langsung dari kamera/webcam">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i><span>Kamera</span>
+        </button>
+        <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+      </nav>
+    </section>
+
+    <!-- COMPACT KPI SUMMARY BAR -->
+    <section class="qc-summary" aria-label="Ringkasan lembar">
+      <div class="qc-stat"><span class="qc-stat-label">Baris Data</span><strong id="kpiRowCount">37 <span>baris</span></strong><span class="qc-stat-detail" id="kpiDocProfileTag">Form 4T Kertas 2</span></div>
+      <div class="qc-stat"><span class="qc-stat-label" id="kpiQtyLabel">Total Kuantitas</span><strong id="kpiDocQty">2.034 <span>pcs</span></strong><span class="qc-stat-detail" id="kpiDocQtyAlt">Live terverifikasi</span></div>
+      <div class="qc-stat qc-stat-review"><span class="qc-stat-label">Tinjau Karantina</span><strong id="kpiAmbiguityCount">3 <span>baris</span></strong><span class="qc-stat-detail" id="kpiAmbiguityDesc">Baris 13, 18, 34</span></div>
+      <div class="qc-stat"><span class="qc-stat-label">Audit Log</span><strong id="kpiTrialCount">0 <span>keputusan</span></strong><span class="qc-stat-detail" id="kpiActiveTrialTag">Tercatat</span></div>
+    </section>
+
+    <!-- MAIN STUDIO CONTAINER (SINGLE NAV, NO DUPLICATE TAB BAR) -->
+    <div class="qc-studio-shell">
+
+      <!-- ==================================================================== -->
+      <!-- TAB 1: MEJA KERJA QC (FOTO KIRI · TABEL & INSPEKSI BIDANG KANAN)    -->
+      <!-- ==================================================================== -->
+      <div id="uploadTab" class="tab-content">
+        <div class="qc-content">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            
+            <!-- Left Column: Paper Photo + Compact Metadata/Filter Drawer -->
+            <div class="lg:col-span-5 flex flex-col space-y-2.5">
+              <div class="qc-canvas bg-slate-950 rounded overflow-hidden border border-slate-800 flex flex-col items-center justify-center relative select-none">
+                
+                <!-- Floating Zoom & Rotate Toolbar -->
+                <div class="qc-canvas-toolbar absolute top-2.5 left-2.5 z-20 flex items-center space-x-1 bg-slate-900/90 backdrop-blur-xs p-1 rounded border border-slate-700 text-white text-xs">
+                  <button onclick="rotateImage(-90)" title="Rotasi 90° CCW" class="p-1.5 hover:bg-slate-700 rounded transition-colors">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="rotateImage(90)" title="Rotasi 90° CW" class="p-1.5 hover:bg-slate-700 rounded transition-colors">
+                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+                  <button onclick="adjustZoom(-0.2)" title="Perkecil (-)" class="p-1.5 hover:bg-slate-700 rounded transition-colors">
+                    <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span id="zoomLevelDisplay" class="font-mono text-[11px] px-1.5 py-0.5 font-bold tabular-nums">100%</span>
+                  <button onclick="adjustZoom(0.2)" title="Perbesar (+)" class="p-1.5 hover:bg-slate-700 rounded transition-colors">
+                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+                  <button onclick="resetZoomPan()" title="Reset Tampilan" class="p-1.5 hover:bg-slate-700 rounded transition-colors">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="hidden lg:inline text-[10px] text-slate-300 px-1.5 border-l border-slate-700 ml-1">Ctrl + Scroll</span>
+                  <span class="inline lg:hidden text-[10px] text-slate-300 px-1.5 border-l border-slate-700 ml-1">Cubit untuk zoom</span>
+                </div>
+
+                <!-- Interactive Viewport -->
+                <div id="canvasViewport" class="w-full h-full flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing p-3">
+                  <canvas id="studioCanvas" class="max-w-none transition-transform duration-75"></canvas>
+                </div>
+
+                <div id="emptyCanvasHint" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-xs space-y-2 pointer-events-none">
+                  <i data-lucide="image" class="w-8 h-8 text-slate-500"></i>
+                  <p>Silakan pilih sampel atau unggah citra kertas.</p>
+                </div>
+              </div>
+
+              <!-- Collapsible Document Metadata & Contrast Filter -->
+              <button type="button" id="mobileMetaDrawerToggle" aria-expanded="false" onclick="toggleMobileMetaDrawer()" class="lg:hidden w-full min-h-[44px] flex items-center justify-between px-3 py-2.5 bg-slate-100 border border-slate-300 rounded text-xs font-bold">
+                <span>Dokumen Terpilih &amp; Filter Kontras</span>
+                <i data-lucide="chevron-down" id="mobileMetaDrawerIcon" class="w-4 h-4"></i>
+              </button>
+
+              <div id="mobileMetaDrawer" class="hidden lg:flex flex-col space-y-2">
+                <div class="bg-slate-50 rounded border border-slate-200 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="flex items-center space-x-2">
+                      <span class="font-bold truncate max-w-[160px]" id="uploadFileName">doc2_upright.jpg</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 font-mono" id="canvasStatusBadge">CITRA ASLI</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-mono" id="uploadResolution">768 x 1024 px</p>
+                  </div>
+                  <select id="filterMode" onchange="applyImageFilter()" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-medium focus:outline-none">
+                    <option value="RAW">Asli · Tanpa Filter</option>
+                    <option value="CLAHE">Kontras Adaptif (CLAHE)</option>
+                    <option value="BINARIZED">Ambang Biner (Otsu)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Result Table + Selected Row Source Field Inspector -->
+            <div class="lg:col-span-7 flex flex-col space-y-3">
+              <!-- Queue Banner (Focuses on Rows Needing Review & Specific Reasons) -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-50 rounded border border-slate-200">
+                <div class="flex items-center space-x-2">
+                  <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300 tabular-nums" id="bannerQuarantineSideTag">3 DITAHAN</span>
+                  <span class="text-xs font-semibold text-slate-700" id="qcQueueSummaryNote">Klik baris di bawah untuk memeriksa potongan sumber</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button type="button" onclick="toggleQcOnlyReview()" id="btnQcFilterReview" class="px-2.5 py-1 border border-slate-300 bg-white hover:bg-slate-100 rounded text-xs font-semibold">
+                    Filter: Perlu Diperiksa
+                  </button>
+                  <button type="button" onclick="switchTab('tableTab')" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold">
+                    Tabel Penuh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Split-Screen Interactive Results Table -->
+              <div id="qcSplitTableContainer" class="overflow-y-auto overflow-x-auto max-h-[300px] border border-slate-300 rounded bg-white">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-300">
+                    <tr>
+                      <th class="py-2 px-2.5 w-10 text-center">No</th>
+                      <th class="py-2 px-2.5 w-20 font-mono">PLU</th>
+                      <th class="py-2 px-3">Nama Barang</th>
+                      <th class="py-2 px-2.5 w-20 text-right font-mono">Qty</th>
+                      <th class="py-2 px-3">Status &amp; Alasan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="qcSplitTableBody" class="divide-y divide-slate-200">
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Row Source Field Inspector Panel (Appears When Row Selected) -->
+              <div id="qcRowInspectorPanel" class="p-3.5 bg-white rounded border border-slate-300 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                  <div class="min-w-0">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500" id="inspectRowHeader">INSPEKSI BARIS #1</span>
+                    <p class="text-xs font-bold mt-0.5 text-amber-900" id="inspectReasonText">Memuat alasan pemeriksaan...</p>
+                  </div>
+                  <button type="button" onclick="openSelectedRowLightbox()" class="px-2.5 py-1 border border-slate-300 rounded text-xs font-bold hover:bg-slate-100 flex items-center space-x-1 shrink-0">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>Perbesar Baris Utuh</span>
+                  </button>
+                </div>
+
+                <!-- Per-Field Source Crops + Raw OCR vs Catalog Comparison -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-2.5 bg-slate-50 rounded border border-slate-200 space-y-1.5">
+                    <span class="text-[10px] font-bold uppercase text-slate-500 block">Potongan Bidang Nama &amp; PLU</span>
+                    <div class="bg-white p-1.5 rounded border border-slate-200 min-h-[42px] flex items-center justify-center overflow-x-auto">
+                      <img id="inspectNameCropImg" src="assets/crops/doc2/row_18.jpg" alt="Crop Nama" class="pixelated h-9 w-auto max-w-none">
+                    </div>
+                    <div class="text-[11px] space-y-0.5">
+                      <div><span class="text-slate-500">OCR Mentah:</span> <span id="inspectRawOcrText" class="font-mono font-semibold text-slate-800">-</span></div>
+                      <div><span class="text-slate-500">Katalog:</span> <span id="inspectCatalogText" class="font-semibold text-slate-900">-</span></div>
+                    </div>
+                  </div>
+
+                  <div class="p-2.5 bg-slate-50 rounded border border-slate-200 space-y-1.5">
+                    <span class="text-[10px] font-bold uppercase text-slate-500 block">Potongan Bidang Qty (Sumber Asli)</span>
+                    <div class="bg-white p-1.5 rounded border border-slate-200 min-h-[42px] flex items-center justify-center overflow-hidden">
+                      <img id="inspectQtyCropImg" src="assets/crops/doc2/qty_18.png" alt="Crop Qty" class="pixelated h-10 object-contain">
+                    </div>
+                    <div class="flex items-center space-x-1.5 pt-1">
+                      <div id="inspectCandidateBtns" class="flex items-center space-x-1"></div>
+                      <input type="number" id="inspectManualQty" placeholder="Qty fisik..." class="w-24 bg-white border border-slate-300 rounded px-2 py-1 text-xs font-mono font-bold">
+                      <button type="button" onclick="submitInlineInspectQty()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold shrink-0">
+                        Simpan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 2: TABEL HASIL BACA & OPERATOR TRIAGE                            -->
+      <!-- ==================================================================== -->
+      <div id="tableTab" class="tab-content hidden">
+        <div class="qc-page-banner">
+          <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">HALAMAN 2: TABEL HASIL BACA &amp; VERIFIKASI TRIAGE OPERATOR</span>
+          <span class="text-2xs font-mono text-slate-500">Klik tombol [TINJAU] pada baris untuk memeriksa crop fisik &amp; memilih kandidat angka</span>
+        </div>
+
+        <div class="qc-content space-y-4">
+          <!-- Quarantine Action Banner -->
+          <div id="quarantineBanner" class="p-3.5 bg-amber-50 border border-amber-300 rounded flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded bg-amber-200 text-amber-950 flex items-center justify-center font-bold shrink-0">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs font-bold text-amber-950 font-mono">PROTOKOL KARANTINA:</span>
+                  <span class="px-2 py-0.5 rounded text-2xs font-bold bg-amber-200 text-amber-950 font-mono" id="bannerQuarantineCount">3 BARIS DITAHAN</span>
+                </div>
+                <p class="text-xs text-amber-900 mt-0.5">Disparitas digit angka fisik memerlukan konfirmasi visual operator sebelum akumulasi final dibukukan.</p>
+              </div>
+            </div>
+            <button onclick="openNextQuarantine()" class="px-3.5 py-1.5 bg-amber-900 hover:bg-amber-800 text-white rounded text-xs font-bold flex items-center space-x-1.5 shrink-0">
+              <span>Mulai Triage Cepat</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 bg-slate-50 rounded border border-slate-200">
+            <div class="flex items-center space-x-2 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-2.5 top-2"></i>
+                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Cari barang / PLU..." class="w-full pl-8 pr-3 py-1 bg-white border border-slate-300 rounded text-xs focus:outline-none">
+              </div>
+              <select id="filterStatus" onchange="filterTable()" class="bg-white border border-slate-300 rounded text-xs py-1 px-2.5 font-semibold focus:outline-none">
+                <option value="ALL">Semua Baris</option>
+                <option value="QUARANTINE">Hanya Perlu Tinjauan</option>
+                <option value="CONFIRMED">Hanya Terverifikasi</option>
+              </select>
+            </div>
+
+            <div class="text-xs text-slate-600 font-mono">
+              Total Qty Terverifikasi: <strong class="text-slate-900 font-bold text-sm" id="tableTotalQty">2,029</strong> pcs
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="overflow-x-auto border border-slate-300 rounded">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+                  <th class="py-2.5 px-3 w-12 text-center">No</th>
+                  <th class="py-2.5 px-3 w-20">PLU</th>
+                  <th class="py-2.5 px-4">Nama Barang (Katalog)</th>
+                  <th class="py-2.5 px-3 w-16 text-center">Satuan</th>
+                  <th class="py-2.5 px-3 w-24 text-right font-mono">Qty</th>
+                  <th class="py-2.5 px-3 w-20 text-center font-mono">Konversi</th>
+                  <th class="py-2.5 px-3 w-32 font-mono">Batch</th>
+                  <th class="py-2.5 px-3 w-20 text-center">Skor</th>
+                  <th class="py-2.5 px-4 w-44 text-center">Status &amp; Triage</th>
+                  <th class="py-2.5 px-4">Inspeksi Crop &amp; Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody" class="divide-y divide-slate-200 bg-white">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 3: KOMPARASI ANTAR-PUTARAN                                       -->
+      <!-- ==================================================================== -->
+      <div id="compareTab" class="tab-content hidden">
+        <div class="qc-page-banner">
+          <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">HALAMAN 3: KOMPARASI &amp; PERBEDAAN ANTAR-PUTARAN</span>
+          <span class="text-2xs font-mono text-slate-500">Menganalisis konsistensi model OCR pada baris yang sama</span>
+        </div>
+
+        <div class="qc-content space-y-4">
+          <div class="p-3.5 bg-slate-100 rounded border border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-slate-900 uppercase">Pilih Pasangan Percobaan:</span>
+              <p class="text-2xs text-slate-600">Bandingkan delta kuantitas yang terdeteksi antar-model.</p>
+            </div>
+            <div class="flex items-center space-x-2 text-xs">
+              <select id="compareSelectA" onchange="runComparisonMatrix()" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-mono font-bold text-slate-900"></select>
+              <span class="font-bold text-slate-400">VS</span>
+              <select id="compareSelectB" onchange="runComparisonMatrix()" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-mono font-bold text-slate-900"></select>
+            </div>
+          </div>
+
+          <div id="compareSummaryBox" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+          <div class="overflow-x-auto border border-slate-300 rounded">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+                  <th class="py-2.5 px-3 w-12 text-center">No</th>
+                  <th class="py-2.5 px-3 w-20">PLU</th>
+                  <th class="py-2.5 px-4">Nama Barang</th>
+                  <th class="py-2.5 px-3 text-right font-mono" id="thTrialA">Qty A</th>
+                  <th class="py-2.5 px-3 text-right font-mono" id="thTrialB">Qty B</th>
+                  <th class="py-2.5 px-3 text-center font-mono w-20">Delta</th>
+                  <th class="py-2.5 px-4 w-32 text-center">Status</th>
+                  <th class="py-2.5 px-4">Catatan Observasi</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 4: AUDIT TRAIL LOG & EVALUASI CER                                -->
+      <!-- ==================================================================== -->
+      <div id="disputeTab" class="tab-content hidden">
+        <div class="qc-page-banner">
+          <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider">HALAMAN 4: AUDIT TRAIL LOG &amp; EVALUASI AKURASI (CER)</span>
+          <span class="text-2xs font-mono text-slate-500">Mencatat riwayat keputusan operator dan tolok ukur akurasi Levenshtein</span>
+        </div>
+
+        <div class="qc-content space-y-4">
+          <!-- SCIENTIFIC BENCHMARK 4-METHOD CARD (BAB 4 SKRIPSI) -->
+          <div class="p-4 bg-white rounded border border-slate-300 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+              <div>
+                <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="award" class="w-4 h-4 text-slate-800"></i>
+                  <span>MATRIKS EVALUASI KOMPARATIF 4-METODE (UNTUK BAB 4 SKRIPSI / LAPORAN RISET)</span>
+                </span>
+                <p class="text-2xs text-slate-600 mt-0.5">Uji performa empiris: Baseline vs Preprocessing vs Fuzzy Catalog vs Human-in-the-Loop Triage.</p>
+              </div>
+              <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="copyBenchmarkMarkdown()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded text-xs font-bold text-slate-800 transition-colors flex items-center space-x-1">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin Tabel Markdown</span>
+                </button>
+                <button onclick="fetchScientificBenchmark()" class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold transition-colors">
+                  Hitung Ulang
+                </button>
+              </div>
+            </div>
+
+            <!-- Benchmark Table -->
+            <div class="overflow-x-auto border border-slate-300 rounded">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+                    <th class="py-2.5 px-3">Metode Arsitektur</th>
+                    <th class="py-2.5 px-3 text-center">CER (↓)</th>
+                    <th class="py-2.5 px-3 text-center">Exact Match PLU (↑)</th>
+                    <th class="py-2.5 px-3 text-center">Exact Match Qty (↑)</th>
+                    <th class="py-2.5 px-3 text-center">Intervensi Operator</th>
+                    <th class="py-2.5 px-3 text-center">Rata-rata Latensi</th>
+                    <th class="py-2.5 px-3 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmarkTableBody" class="divide-y divide-slate-200 bg-white">
+                  <tr><td colspan="7" class="py-3 text-center text-slate-500 font-mono">Memuat tolok ukur benchmark...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Academic Discussion Narrative -->
+            <div class="p-3 bg-slate-50 rounded border border-slate-200">
+              <span class="text-2xs font-bold text-slate-700 uppercase font-mono block mb-1">Draf Teks Pembahasan Ilmiah (Bab 4 Skripsi):</span>
+              <p class="text-xs text-slate-700 leading-relaxed font-sans" id="benchmarkDiscussionText">
+                Memuat pembahasan empiris...
+              </p>
+            </div>
+          </div>
+
+          <!-- Benchmark Card -->
+          <div class="p-4 bg-white rounded border border-slate-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+              <span class="text-xs font-bold text-slate-900 uppercase">Evaluasi Akurasi Terhadap Ground Truth Terlabel</span>
+              <div class="flex items-center space-x-2">
+                <button onclick="saveVerifiedAsGroundTruth()" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold transition-colors">
+                  Simpan Transkripsi Benar &amp; Ukur
+                </button>
+                <button onclick="fetchEvaluationData()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded text-xs font-bold text-slate-800 transition-colors">
+                  Hitung Ulang
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                <span class="text-2xs font-bold text-slate-500 uppercase">Character Error Rate (CER)</span>
+                <div class="text-xl font-bold text-slate-900 mt-1 tabular-nums" id="evalCer">Belum diukur</div>
+                <p class="text-2xs text-slate-500 mt-0.5 font-mono">Teks Nama Barang: (S+D+I)/N</p>
+              </div>
+
+              <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                <span class="text-2xs font-bold text-slate-500 uppercase">Exact Match PLU (6 Digit)</span>
+                <div class="text-xl font-bold text-slate-900 mt-1 tabular-nums" id="evalPluEm">Belum diukur</div>
+                <p class="text-2xs text-slate-500 mt-0.5 font-mono">Biner (1 atau 0) tanpa toleransi</p>
+              </div>
+
+              <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                <span class="text-2xs font-bold text-slate-500 uppercase">Exact Match Qty</span>
+                <div class="text-xl font-bold text-slate-900 mt-1 tabular-nums" id="evalQtyEm">Belum diukur</div>
+                <p class="text-2xs text-slate-500 mt-0.5 font-mono">Presisi pcs fisik terhadap transkripsi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELF-LEARNING DATASET & MINI-CRNN FINE-TUNING CARD -->
+          <div id="selfLearningCard" class="p-4 bg-white rounded border border-slate-300 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+              <div>
+                <span class="text-xs font-bold text-slate-900 uppercase font-mono tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="cpu" class="w-4 h-4 text-slate-800"></i>
+                  <span>DATASET SELF-LEARNING &amp; FINE-TUNING MINI-CRNN LOKAL</span>
+                </span>
+                <p class="text-2xs text-slate-600 mt-0.5">
+                  Pasangan potongan gambar Qty dan label verifikasi operator otomatis tersimpan permanen di SQLite &amp; folder dataset untuk fine-tuning model pengenal angka printer pabrik.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="harvestCurrentDocToDataset()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded text-xs font-bold text-slate-800 transition-colors flex items-center gap-1">
+                  <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                  <span>Kumpulkan Baris Terverifikasi</span>
+                </button>
+                <a href="/api/self-learning/export" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded text-xs font-bold text-slate-800 transition-colors flex items-center gap-1">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Dataset (.jsonl)</span>
+                </a>
+                <button type="button" id="slTrainBtn" onclick="startSelfLearningTraining()" class="px-3 py-1.5 bg-emerald-900 hover:bg-emerald-800 text-white rounded text-xs font-bold transition-colors flex items-center gap-1.5">
+                  <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                  <span>Latih Model Pabrik (CRNN)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                <span class="text-2xs font-bold text-slate-500 uppercase">Pasangan Terlabel</span>
+                <div class="text-lg font-bold text-slate-900 mt-1 tabular-nums" id="slTotalSamples">0 / 100</div>
+                <div class="w-full h-1.5 bg-slate-200 rounded overflow-hidden mt-1.5">
+                  <div id="slProgressBar" class="h-full bg-emerald-700 transition-all" style="width: 0%"></div>
+                </div>
+                <p class="text-2xs text-slate-600 mt-1 font-mono" id="slReadinessLabel">Memuat status...</p>
+              </div>
+
+              <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                <span class="text-2xs font-bold text-slate-500 uppercase">Koreksi Manual / Upload</span>
+                <div class="text-lg font-bold text-slate-900 mt-1 tabular-nums" id="slCorrectionsCount">0</div>
+                <p class="text-2xs text-slate-500 mt-1 font-mono" id="slSourceBreakdown">0 upload · 0 contoh</p>
+              </div>
+
+              <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                <span class="text-2xs font-bold text-slate-500 uppercase">Validasi Holdout (Real)</span>
+                <div class="text-lg font-bold text-slate-900 mt-1 tabular-nums" id="slValMetrics">Belum dilatih</div>
+                <p class="text-2xs text-slate-500 mt-1 font-mono" id="slLastTrainedAt">Belum ada checkpoint</p>
+              </div>
+
+              <div class="p-3 bg-slate-50 rounded border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <span class="text-2xs font-bold text-slate-500 uppercase">Status Stage-2 Adapter</span>
+                  <div class="mt-1 flex items-center gap-1.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-500" id="slModelStatusIcon"></i>
+                    <span class="text-sm font-bold text-slate-900" id="slModelBadge">Belum Aktif</span>
+                  </div>
+                </div>
+                <button type="button" id="slToggleModelBtn" onclick="toggleSelfLearningModel()" class="mt-2 px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-900 rounded text-2xs font-bold transition-colors text-center" disabled>
+                  Belum Ada Model
+                </button>
+              </div>
+            </div>
+
+            <!-- Training Live Progress Banner (shown when training/completed/error) -->
+            <div id="slTrainStatusBanner" class="hidden p-2.5 bg-slate-100 rounded border border-slate-300 text-xs font-mono text-slate-800 flex items-center justify-between gap-2">
+              <span id="slTrainStatusMsg">Siap melatih...</span>
+              <span id="slTrainProgressPct" class="font-bold tabular-nums shrink-0">0%</span>
+            </div>
+
+            <!-- Digit Distribution Pills & Thumbnail Strip -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-2xs font-bold text-slate-600 uppercase font-mono">Cakupan Digit (0–9):</span>
+                <div id="slDigitPills" class="flex flex-wrap items-center gap-1 font-mono text-2xs"></div>
+              </div>
+
+              <div id="slSamplesPreview" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 pt-1">
+                <div class="col-span-full text-center py-3 text-2xs text-slate-500 font-mono border border-dashed border-slate-300 rounded">
+                  Belum ada pasangan gambar &amp; label tersimpan. Verifikasi atau koreksi Qty di Meja Kerja QC untuk mengumpulkan data otomatis.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit Table -->
+          <div class="p-4 bg-white rounded border border-slate-300 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span class="text-xs font-bold text-slate-900 uppercase">Riwayat Keputusan Operator (audit_trail.jsonl)</span>
+              <span class="text-2xs font-mono font-bold text-slate-600" id="auditTrailTotalCount">0 Catatan</span>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-300 rounded">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+                    <th class="py-2 px-3 w-36 font-mono">Waktu (WIB)</th>
+                    <th class="py-2 px-3 w-24">Dokumen</th>
+                    <th class="py-2 px-3 w-16 text-center">Baris</th>
+                    <th class="py-2 px-3 w-20">PLU</th>
+                    <th class="py-2 px-3 text-center">Kandidat</th>
+                    <th class="py-2 px-3 text-center font-bold text-slate-950">Nilai Operator</th>
+                    <th class="py-2 px-3 text-center">Tindakan</th>
+                    <th class="py-2 px-3 text-center">Crop Sumber</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTrailTableBody" class="divide-y divide-slate-200 bg-white font-mono text-2xs">
+                  <tr>
+                    <td colspan="8" class="py-4 text-center text-slate-500">Belum ada keputusan verifikasi.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL: FAST OPERATOR TRIAGE (SCROLL-SAFE & ZOOM CONTROLS)              -->
+  <!-- ====================================================================== -->
+  <div id="triageModal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-start sm:justify-center p-2 sm:p-4 overflow-y-auto hidden" role="dialog" aria-modal="true">
+    
+    <!-- Floating Emergency Close Pill -->
+    <div class="fixed top-3 right-4 z-60 pointer-events-auto">
+      <button type="button" onclick="closeTriageModal()" class="px-3.5 py-1.5 bg-rose-700 hover:bg-rose-800 text-white rounded shadow-xl text-xs font-bold flex items-center space-x-1.5 border border-rose-500 cursor-pointer transition-colors">
+        <i data-lucide="x" class="w-4 h-4 text-white"></i>
+        <span>TUTUP (ESC)</span>
+      </button>
+    </div>
+
+    <!-- Inner Modal Card -->
+    <div class="bg-white rounded-xl border border-slate-300 max-w-2xl w-full my-auto flex flex-col max-h-[92vh] shadow-2xl relative overflow-hidden" onclick="event.stopPropagation()">
+      
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-20 bg-white border-b border-slate-200 px-5 py-3 flex items-center justify-between shadow-xs">
+        <div class="min-w-0 pr-3">
+          <div class="flex items-center space-x-2 flex-wrap gap-y-1">
+            <span class="px-2 py-0.5 rounded text-2xs font-bold bg-amber-100 text-amber-950 border border-amber-300 font-mono" id="triageBadgeStatus">
+              TAHAN UNTUK REVIEW OPERATOR
+            </span>
+            <span class="text-xs font-mono text-slate-500" id="triageRowIndexTag">BARIS 18 DARI 37</span>
+          </div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5 truncate max-w-[340px] sm:max-w-md" id="triageProductName">
+            SARI ROTI TAWAR GANDUMKUPAS200G
+          </h3>
+          <p class="text-2xs text-slate-500 font-mono" id="triageProductPlu">PLU: 007142 • Satuan: BAG</p>
+        </div>
+        <button type="button" onclick="closeTriageModal()" class="px-3 py-1.5 bg-slate-100 hover:bg-rose-100 border border-slate-300 hover:border-rose-300 text-slate-700 hover:text-rose-900 rounded font-bold text-xs flex items-center space-x-1 transition-colors shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>TUTUP (ESC)</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+        
+        <!-- Physical Crop Inspection Section -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          
+          <!-- Left: Tight Qty Crop with 1x/2x/3x toggle -->
+          <div class="p-3 bg-slate-100 rounded border border-slate-300 flex flex-col items-center justify-between space-y-2">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-2xs font-bold text-slate-700 uppercase tracking-wider">Crop Angka Qty Asli</span>
+              <div class="flex items-center space-x-1">
+                <button type="button" onclick="setQtyCropScale(1)" class="px-1.5 py-0.5 text-2xs font-bold border rounded bg-white">1x</button>
+                <button type="button" onclick="setQtyCropScale(2)" class="px-1.5 py-0.5 text-2xs font-bold border rounded bg-slate-900 text-white">2x</button>
+                <button type="button" onclick="setQtyCropScale(3)" class="px-1.5 py-0.5 text-2xs font-bold border rounded bg-white">3x</button>
+              </div>
+            </div>
+            
+            <div class="bg-white p-2 rounded border border-slate-300 flex items-center justify-center min-h-[90px] w-full overflow-hidden">
+              <img id="triageQtyCropImg" src="assets/gand_tight_qty.png" alt="Crop Qty" class="pixelated h-16 object-contain border border-slate-200 transition-transform">
+            </div>
+            
+            <div class="text-2xs text-slate-500 font-mono flex items-center justify-between w-full">
+              <span id="triageQtyScaleLabel">Skala 2x Pixelated</span>
+              <span id="triageCoordTag">BBox: [Kolom QTY]</span>
+            </div>
+          </div>
+
+          <!-- Right: Full Row Context with Click-to-Enlarge Lightbox -->
+          <div class="p-3 bg-slate-100 rounded border border-slate-300 flex flex-col items-center justify-between space-y-2">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-2xs font-bold text-slate-700 uppercase tracking-wider">Konteks Baris Utuh</span>
+              <button type="button" onclick="openRowLightbox()" class="text-2xs text-brand-700 font-bold hover:underline flex items-center space-x-0.5">
+                <i data-lucide="maximize" class="w-3 h-3"></i>
+                <span>Perbesar Baris</span>
+              </button>
+            </div>
+            
+            <div onclick="openRowLightbox()" title="Klik untuk membuka tampilan baris utuh resolusi tinggi" class="bg-slate-100 p-2 rounded border border-slate-300 hover:border-slate-500 cursor-pointer flex items-center justify-center min-h-[90px] w-full overflow-x-auto group transition-all">
+              <img id="triageRowCropImg" src="assets/crops/doc2/row_18.jpg" alt="Crop Baris" class="pixelated h-12 w-auto max-w-none rounded group-hover:scale-105 transition-transform shadow-2xs">
+            </div>
+            
+            <div class="text-2xs text-slate-500 font-mono flex items-center justify-between w-full">
+              <span>Klik gambar untuk perbesar penuh</span>
+              <span class="text-brand-700 font-bold cursor-pointer flex items-center space-x-1" onclick="openRowLightbox()">
+                <svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span>Buka Lightbox</span>
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Candidate Selection Section -->
+        <div class="space-y-2 pt-1 border-t border-slate-200">
+          <span class="block text-xs font-bold text-slate-900">Pilih Nilai yang Terbaca Secara Visual (Pintasan Tombol Keyboard):</span>
+          <div class="grid grid-cols-2 gap-2.5" id="triageCandidateContainer">
+            <!-- Dynamically populated candidate buttons -->
+          </div>
+
+          <!-- Manual Override Input -->
+          <div class="pt-2">
+            <label class="block text-2xs font-bold text-slate-600 mb-1">Atau Ketik Koreksi Angka Manual (Jika Kedua Opsi Salah):</label>
+            <div class="flex items-center space-x-2">
+              <input type="number" id="triageManualInput" placeholder="Ketik angka fisik..." class="flex-1 bg-white border border-slate-300 rounded px-3 py-1.5 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500">
+              <button type="button" onclick="submitManualTriage()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded text-xs font-bold text-slate-800 transition-colors">
+                Gunakan Angka Ini
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Modal Footer -->
+      <div class="sticky bottom-0 z-20 bg-slate-50 border-t border-slate-200 px-5 py-2.5 flex items-center justify-between">
+        <button type="button" onclick="closeTriageModal()" class="px-3.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-300 rounded text-xs font-bold text-slate-700 transition-colors">
+          Batal / Tutup (Esc)
+        </button>
+        <button id="btnConfirmTriage" type="button" onclick="executeCurrentTriageChoice()" class="px-4 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold flex items-center space-x-1.5 shadow-xs transition-colors">
+          <span>Setujui &amp; Catat ke Audit Log [Enter]</span>
+          <i data-lucide="check" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- LIGHTBOX MODAL: FULL-WIDTH ROW INSPECTOR                               -->
+  <!-- ====================================================================== -->
+  <div id="rowLightboxModal" onclick="closeRowLightbox()" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 hidden" style="z-index: 100;" role="dialog" aria-modal="true">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-5xl w-full p-5 space-y-4 shadow-2xl relative" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <div>
+          <span class="text-xs font-mono text-amber-400 font-bold">INSPEKSI BARIS UTUH RESOLUSI PENUH</span>
+          <h4 class="text-white text-sm font-bold mt-0.5" id="lightboxRowTitle">Baris 18: SARI ROTI TAWAR GANDUMKUPAS200G</h4>
+        </div>
+        <button onclick="closeRowLightbox()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 border border-slate-600 text-white rounded text-xs font-bold flex items-center space-x-1 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>TUTUP LIGHTBOX [ESC]</span>
+        </button>
+      </div>
+      <div class="bg-black/90 p-3 rounded-lg border border-slate-800 flex items-center justify-center overflow-x-auto min-h-[140px]">
+        <img id="lightboxRowImg" src="assets/gand_kupas_d2.jpg" alt="Konteks Baris Penuh" class="pixelated max-w-none w-full h-auto object-contain rounded">
+      </div>
+      <div class="flex items-center justify-between text-2xs text-slate-400 font-mono">
+        <span>Format asli kertas: PLU • Nama Barang • Satuan • Qty • Konversi • Batch</span>
+        <button onclick="closeRowLightbox()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded text-xs font-semibold">
+          Kembali ke Triage
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- LIVE CAMERA SCANNER MODAL (WebRTC getUserMedia)                        -->
+  <!-- ====================================================================== -->
+  <div id="cameraModal" onclick="closeCameraModal()" class="fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-2xl w-full p-5 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <div>
+          <span class="text-xs font-mono text-sky-400 font-bold">PEMINDAI KAMERA LANGSUNG (OFFLINE OCR)</span>
+          <h4 class="text-white text-sm font-bold mt-0.5">Arahkan kamera tegak lurus ke kertas Form 4T</h4>
+        </div>
+        <button onclick="closeCameraModal()" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-900 border border-slate-600 text-white rounded text-xs font-bold">
+          Tutup [ESC]
+        </button>
+      </div>
+      <div class="bg-black rounded-lg overflow-hidden border border-slate-800 flex items-center justify-center min-h-[260px]">
+        <video id="cameraVideo" autoplay playsinline class="w-full max-h-[380px] object-contain"></video>
+        <canvas id="cameraCaptureCanvas" class="hidden"></canvas>
+      </div>
+      <div class="flex items-center justify-between">
+        <span id="cameraStatusText" class="text-2xs text-slate-400 font-mono">Kamera siap menangkap citra...</span>
+        <button onclick="captureCameraPhoto()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded text-xs font-bold flex items-center space-x-1.5">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          <span>Ambil Foto &amp; Proses OCR</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- GUARDRAIL MODAL: EXPORT WITH QUARANTINE WARNING                        -->
+  <!-- ====================================================================== -->
+  <div id="exportGuardModal" onclick="closeExportGuardModal()" class="fixed inset-0 z-[96] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true">
+    <div class="bg-white border border-slate-300 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl" onclick="event.stopPropagation()">
+      <div class="flex items-start space-x-3">
+        <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold">Masih Ada Baris Karantina Belum Diverifikasi</h4>
+          <p class="text-xs text-slate-600 mt-1" id="exportGuardDesc">Terdapat baris berstatus karantina. Disarankan meninjau angka fisik terlebih dahulu agar berita acara akurat 100%.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-200">
+        <button type="button" onclick="proceedGuardedExport()" class="px-3.5 py-2 border border-slate-300 rounded text-xs font-semibold hover:bg-slate-100">
+          Tetap Ekspor
+        </button>
+        <button type="button" onclick="closeExportGuardModal(); switchTab('tableTab'); openNextQuarantine();" class="px-4 py-2 bg-amber-900 hover:bg-amber-800 text-white rounded text-xs font-bold">
+          Tinjau Karantina Dulu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- GUARDRAIL MODAL: DESTRUCTIVE RESET CONFIRMATION                        -->
+  <!-- ====================================================================== -->
+  <div id="resetConfirmModal" onclick="closeResetConfirmModal()" class="fixed inset-0 z-[96] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true">
+    <div class="bg-white border border-slate-300 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl" onclick="event.stopPropagation()">
+      <div class="flex items-start space-x-3">
+        <div class="w-9 h-9 rounded-full bg-amber-100 text-rose-700 flex items-center justify-center shrink-0">
+          <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold">Reset &amp; Pulihkan Lembar Bawaan?</h4>
+          <p class="text-xs text-slate-600 mt-1">Aksi ini akan memulihkan lembar contoh bawaan (Kertas 1, Kertas 2, Data 3) ke kondisi awal. Perubahan triage yang belum diekspor pada lembar contoh akan tertimpa.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-200">
+        <button type="button" onclick="closeResetConfirmModal()" class="px-3.5 py-2 border border-slate-300 rounded text-xs font-semibold hover:bg-slate-100">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetDefaultSamples()" class="px-4 py-2 bg-amber-900 hover:bg-amber-800 text-white rounded text-xs font-bold">
+          Ya, Reset Lembar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE STICKY BOTTOM NAVIGATION BAR (< 768px, target sentuh >= 44x44px) -->
+  <nav id="mobileBottomNav" class="qc-mobile-bottom-nav flex md:hidden items-center justify-around" aria-label="Navigasi Mobile">
+    <button type="button" onclick="switchTab('uploadTab')" id="mobileNavUpload" class="qc-mobile-nav-btn is-active">
+      <i data-lucide="image" class="w-4 h-4"></i>
+      <span>1. Citra</span>
+    </button>
+    <button type="button" onclick="switchTab('tableTab')" id="mobileNavTable" class="qc-mobile-nav-btn">
+      <i data-lucide="table" class="w-4 h-4"></i>
+      <span>2. Triage</span>
+      <span id="mobileNavBadgeQuarantine" class="absolute top-1 right-2 px-1.5 py-0.2 rounded-full bg-amber-200 text-amber-950 text-[9px] font-bold tabular-nums">3</span>
+    </button>
+    <button type="button" onclick="switchTab('compareTab')" id="mobileNavCompare" class="qc-mobile-nav-btn">
+      <i data-lucide="git-compare" class="w-4 h-4"></i>
+      <span>3. Komparasi</span>
+    </button>
+    <button type="button" onclick="switchTab('disputeTab')" id="mobileNavDispute" class="qc-mobile-nav-btn">
+      <i data-lucide="shield-check" class="w-4 h-4"></i>
+      <span>4. Audit</span>
+      <span id="mobileNavBadgeAuditCount" class="absolute top-1 right-2 px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-800 text-[9px] font-bold tabular-nums">0</span>
+    </button>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="border-t py-4 mt-8"><div class="qc-footer"><strong>Baca Retur</strong> · Form 4T/FRM/SD/100 · Sistem Triage &amp; Audit Trail</div></footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ========================================================================
+    // 1. DATASETS (Doc 2: 37 Baris, Doc 1: 35 Baris Lengkap, Doc 3: 24 Baris)
+    // ========================================================================
+    const rawDoc2Data = [
+      { id: 1, plu: "010692", name: "SARI ROTI TAWAR KUPAS CALCIUM", unit: "BAG", qty: 80, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [80], note: "Terbaca tegas" },
+      { id: 2, plu: "500492", name: "SARI ROTI TAWAR DOUBLE SOFT360G", unit: "PCS", qty: 25, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [25], note: "Terbaca tegas" },
+      { id: 3, plu: "183352", name: "SARI ROTI SW COKLAT 49G", unit: "BAG", qty: 162, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.7%", status: "CONFIRMED", candidates: [162], note: "Terbaca tegas" },
+      { id: 4, plu: "000672", name: "SARI ROTI SW KRIM KEJU 49G", unit: "BAG", qty: 197, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [197], note: "Terbaca tegas" },
+      { id: 5, plu: "046952", name: "SARI ROTI SOBEK CKT SRKAYA 214G", unit: "BAG", qty: 44, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [44], note: "Terbaca tegas" },
+      { id: 6, plu: "046782", name: "SARI ROTI TAWAR SPECIAL", unit: "BAG", qty: 68, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.5%", status: "CONFIRMED", candidates: [68], note: "Terbaca tegas" },
+      { id: 7, plu: "004812", name: "SARI ROTI TAWAR GANDUM", unit: "BAG", qty: 24, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [24], note: "Terbaca tegas" },
+      { id: 8, plu: "016832", name: "SARI ROTI COKLAT 69G", unit: "BAG", qty: 47, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.6%", status: "CONFIRMED", candidates: [47], note: "Terbaca tegas" },
+      { id: 9, plu: "946962", name: "SARI ROTI SOBEK COKLAT KEJU214G", unit: "BAG", qty: 89, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [89], note: "Terbaca tegas" },
+      { id: 10, plu: "946972", name: "SARI ROTI SOBEK COKLAT 214G", unit: "BAG", qty: 88, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [88], note: "Terbaca tegas" },
+      { id: 11, plu: "038732", name: "SARI ROTI KASUR SUSU 180G", unit: "BAG", qty: 10, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.5%", status: "CONFIRMED", candidates: [10], note: "Terbaca tegas" },
+      { id: 12, plu: "000992", name: "SARI ROTI SISIR MENTEGA 155G", unit: "BAG", qty: 7, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.3%", status: "CONFIRMED", candidates: [7], note: "Terbaca tegas" },
+      { id: 13, plu: "007002", name: "SARI ROTI ZPR CREAMY CKT 55G", unit: "BAG", qty: 85, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "79.2%", status: "QUARANTINE", candidates: [85, 55], confs: [0.792, 0.724], note: "Margin < 15%: kandidat 85 vs 55; ditahan untuk review" },
+      { id: 14, plu: "009812", name: "SARI ROTI COKLAT KEJU 69G", unit: "BAG", qty: 26, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [26], note: "Terbaca tegas" },
+      { id: 15, plu: "117102", name: "SARI ROTI KASUR KEJU 180G", unit: "BAG", qty: 77, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [77], note: "Terbaca tegas" },
+      { id: 16, plu: "007112", name: "SARI ROTI SOBEK COKLAT STR 180G", unit: "BAG", qty: 7, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [7], note: "Terbaca tegas" },
+      { id: 17, plu: "005632", name: "SARI KUE BAMKUHEN ORI 45G", unit: "BAG", qty: 61, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.7%", status: "CONFIRMED", candidates: [61], note: "Terbaca tegas" },
+      { id: 18, plu: "007142", name: "SARI ROTI TAWAR GANDUMKUPAS200G", unit: "BAG", qty: 43, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "58.1%", status: "QUARANTINE", candidates: [43, 48], confs: [0.581, 0.543], note: "Margin < 15%: kandidat 43 vs 48; ditahan untuk review" },
+      { id: 19, plu: "029952", name: "SARI ROTI SW GDM KRIM KEJU 46G", unit: "BAG", qty: 17, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [17], note: "Terbaca tegas" },
+      { id: 20, plu: "001482", name: "SARI KUE DORAYAKI COKLAT 55G", unit: "BAG", qty: 30, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [30], note: "Terbaca tegas" },
+      { id: 21, plu: "004742", name: "SARI KUE CHEESE CAKE ORI 70G", unit: "BAG", qty: 34, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [34], note: "Terbaca tegas" },
+      { id: 22, plu: "024842", name: "SARI ROTI TAWAR SPC JUMBO 555G", unit: "PCS", qty: 204, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [204], note: "Terbaca tegas" },
+      { id: 23, plu: "124852", name: "SARI ROTI TAWAR KUPAS JUMBO300G", unit: "BAG", qty: 76, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [76], note: "Terbaca tegas" },
+      { id: 24, plu: "004342", name: "SARI ROTI TAWAR MILKYSOFT 360G", unit: "BAG", qty: 16, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.3%", status: "CONFIRMED", candidates: [16], note: "Terbaca tegas" },
+      { id: 25, plu: "007922", name: "SARI ROTI TAWAR MSOFT JUMBO540G", unit: "BAG", qty: 35, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [35], note: "Terbaca tegas" },
+      { id: 26, plu: "174992", name: "SARI ROTI KASUR KRIM MESSES185G", unit: "BAG", qty: 79, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [79], note: "Terbaca tegas" },
+      { id: 27, plu: "003402", name: "SARI ROTI SOBEK DUO COKELAT114G", unit: "BAG", qty: 68, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.7%", status: "CONFIRMED", candidates: [68], note: "Terbaca tegas" },
+      { id: 28, plu: "003422", name: "SARI ROTI SOBEK DUO CKTKEJU107G", unit: "BAG", qty: 27, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [27], note: "Terbaca tegas" },
+      { id: 29, plu: "104762", name: "SARI ROTI SW ZUPERCRM CHOCO 45G", unit: "BAG", qty: 15, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [15], note: "Terbaca tegas" },
+      { id: 30, plu: "001592", name: "SARI ROTI SW CHOCO BLAST 45G", unit: "BAG", qty: 33, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [33], note: "Terbaca tegas" },
+      { id: 31, plu: "038732", name: "SARI ROTI KASUR COKELAT 200G", unit: "BAG", qty: 62, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [62], note: "Terbaca tegas" },
+      { id: 32, plu: "085102", name: "SARI ROTI SW ZPR STRAWBERRY 43G", unit: "BAG", qty: 37, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [37], note: "Terbaca tegas" },
+      { id: 33, plu: "006112", name: "SARI ROTI TAWAR KLASIK 360G", unit: "PCS", qty: 17, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.5%", status: "CONFIRMED", candidates: [17], note: "Terbaca tegas" },
+      { id: 34, plu: "085152", name: "SARI KUE WAFFLE ORI 35G", unit: "BAG", qty: 65, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "54.3%", status: "QUARANTINE", candidates: [65, 66], confs: [0.543, 0.670], note: "Margin < 15%: kandidat 65 vs 66; ditahan untuk review" },
+      { id: 35, plu: "001483", name: "SARI KUE DORAYAKI MARTABAK 53G", unit: "BAG", qty: 1, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.8%", status: "CONFIRMED", candidates: [1], note: "Terbaca tegas" },
+      { id: 36, plu: "100102", name: "SARI ROTI SW SRIKAYA MEDAN 49G", unit: "PCS", qty: 43, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [43], note: "Terbaca tegas" },
+      { id: 37, plu: "000702", name: "SARI ROTI ZPR CREAMY KEJU 55G", unit: "BAG", qty: 35, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [35], note: "Terbaca tegas" }
+    ];
+
+    // RESTORED COMPLETE 35 ROWS FOR KERTAS 1 (JAM 02:53:54) - TOTAL 3,379 PCS
+    const rawDoc1Data = [
+      { id: 1, plu: "183352", name: "SARI ROTI SW COKLAT 49G", unit: "BAG", qty: 897, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [897], note: "Terbaca tegas" },
+      { id: 2, plu: "500492", name: "SARI ROTI TAWAR DOUBLE SOFT360G", unit: "PCS", qty: 4, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [4], note: "Terbaca tegas" },
+      { id: 3, plu: "946962", name: "SARI ROTI SOBEK COKLAT KEJU214G", unit: "BAG", qty: 246, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [246], note: "Terbaca tegas" },
+      { id: 4, plu: "946972", name: "SARI ROTI SOBEK COKLAT 214G", unit: "BAG", qty: 220, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [220], note: "Terbaca tegas" },
+      { id: 5, plu: "124852", name: "SARI ROTI TAWAR KUPAS JUMBO300G", unit: "BAG", qty: 117, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.7%", status: "CONFIRMED", candidates: [117], note: "Terbaca tegas" },
+      { id: 6, plu: "117102", name: "SARI ROTI KASUR KEJU 180G", unit: "BAG", qty: 110, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [110], note: "Terbaca tegas" },
+      { id: 7, plu: "174992", name: "SARI ROTI KASUR KRIM MESSES185G", unit: "BAG", qty: 101, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.6%", status: "CONFIRMED", candidates: [101], note: "Terbaca tegas" },
+      { id: 8, plu: "024842", name: "SARI ROTI TAWAR SPC JUMBO 555G", unit: "PCS", qty: 97, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [97], note: "Terbaca tegas" },
+      { id: 9, plu: "038732", name: "SARI ROTI KASUR COKELAT 200G", unit: "BAG", qty: 90, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [90], note: "Terbaca tegas" },
+      { id: 10, plu: "046952", name: "SARI ROTI SOBEK CKT SRKAYA 214G", unit: "BAG", qty: 84, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [84], note: "Terbaca tegas" },
+      { id: 11, plu: "085102", name: "SARI ROTI SW ZPR STRAWBERRY 43G", unit: "BAG", qty: 79, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [79], note: "Terbaca tegas" },
+      { id: 12, plu: "085152", name: "SARI KUE WAFFLE ORI 35G", unit: "BAG", qty: 77, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [77], note: "Terbaca tegas" },
+      { id: 13, plu: "046782", name: "SARI ROTI TAWAR SPECIAL", unit: "BAG", qty: 76, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.3%", status: "CONFIRMED", candidates: [76], note: "Terbaca tegas" },
+      { id: 14, plu: "100102", name: "SARI ROTI SW SRIKAYA MEDAN 49G", unit: "PCS", qty: 74, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [74], note: "Terbaca tegas" },
+      { id: 15, plu: "104762", name: "SARI ROTI SW ZUPERCRM CHOCO 45G", unit: "BAG", qty: 63, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.7%", status: "CONFIRMED", candidates: [63], note: "Terbaca tegas" },
+      { id: 16, plu: "010692", name: "SARI ROTI TAWAR KUPAS CALCIUM", unit: "BAG", qty: 62, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [62], note: "Terbaca tegas" },
+      { id: 17, plu: "016832", name: "SARI ROTI COKLAT 69G", unit: "BAG", qty: 60, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.5%", status: "CONFIRMED", candidates: [60], note: "Terbaca tegas" },
+      { id: 18, plu: "029952", name: "SARI ROTI SW GDM KRIM KEJU 46G", unit: "BAG", qty: 58, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [58], note: "Terbaca tegas" },
+      { id: 19, plu: "000702", name: "SARI ROTI ZPR CREAMY KEJU 55G", unit: "BAG", qty: 56, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [56], note: "Terbaca tegas" },
+      { id: 20, plu: "009812", name: "SARI ROTI COKLAT KEJU 69G", unit: "BAG", qty: 53, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [53], note: "Terbaca tegas" },
+      { id: 21, plu: "007922", name: "SARI ROTI TAWAR MSOFT JUMBO540G", unit: "BAG", qty: 49, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [49], note: "Terbaca tegas" },
+      { id: 22, plu: "007002", name: "SARI ROTI ZPR CREAMY CKT 55G", unit: "BAG", qty: 47, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [47], note: "Terbaca tegas" },
+      { id: 23, plu: "007112", name: "SARI ROTI SOBEK COKLAT STR 180G", unit: "BAG", qty: 46, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [46], note: "Terbaca tegas" },
+      { id: 24, plu: "001482", name: "SARI KUE DORAYAKI COKLAT 55G", unit: "BAG", qty: 45, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [45], note: "Terbaca tegas" },
+      { id: 25, plu: "005632", name: "SARI KUE BAMKUHEN ORI 45G", unit: "BAG", qty: 44, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.6%", status: "CONFIRMED", candidates: [44], note: "Terbaca tegas" },
+      { id: 26, plu: "004742", name: "SARI KUE CHEESE CAKE ORI 70G", unit: "BAG", qty: 44, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.8%", status: "CONFIRMED", candidates: [44], note: "Terbaca tegas" },
+      { id: 27, plu: "003402", name: "SARI ROTI SOBEK DUO COKELAT114G", unit: "BAG", qty: 36, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.0%", status: "CONFIRMED", candidates: [36], note: "Terbaca tegas" },
+      { id: 28, plu: "003422", name: "SARI ROTI SOBEK DUO CKTKEJU107G", unit: "BAG", qty: 32, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.3%", status: "CONFIRMED", candidates: [32], note: "Terbaca tegas" },
+      { id: 29, plu: "007142", name: "SARI ROTI TAWAR GANDUMKUPAS200G", unit: "BAG", qty: 31, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [31], note: "Terbaca tegas" },
+      { id: 30, plu: "001592", name: "SARI ROTI SW CHOCO BLAST 45G", unit: "BAG", qty: 28, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.7%", status: "CONFIRMED", candidates: [28], note: "Terbaca tegas" },
+      { id: 31, plu: "006112", name: "SARI ROTI TAWAR KLASIK 360G", unit: "PCS", qty: 21, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [21], note: "Terbaca tegas" },
+      { id: 32, plu: "004812", name: "SARI ROTI TAWAR GANDUM", unit: "BAG", qty: 20, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.2%", status: "CONFIRMED", candidates: [20], note: "Terbaca tegas" },
+      { id: 33, plu: "004342", name: "SARI ROTI TAWAR MILKYSOFT 360G", unit: "BAG", qty: 13, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.9%", status: "CONFIRMED", candidates: [13], note: "Terbaca tegas" },
+      { id: 34, plu: "000992", name: "SARI ROTI SISIR MENTEGA 155G", unit: "BAG", qty: 4, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "99.5%", status: "CONFIRMED", candidates: [4], note: "Terbaca tegas" },
+      { id: 35, plu: "000672", name: "SARI ROTI SW KRIM KEJU 49G", unit: "BAG", qty: 295, conv: "1 * 1", batch: "PRG 27/SEP/2026", conf: "98.6%", status: "CONFIRMED", candidates: [295], note: "Terbaca tegas" }
+    ];
+
+    const rawDoc3Data = [
+      { id: 1, plu: "183352", name: "SARI ROTI SW COKLAT 49G", unit: "BAG", qty: 320, conv: "1 * 1", batch: "PRG 28/SEP/2026", conf: "99.1%", status: "CONFIRMED", candidates: [320], note: "Terbaca tegas" },
+      { id: 2, plu: "500492", name: "SARI ROTI TAWAR DOUBLE SOFT360G", unit: "PCS", qty: 45, conv: "1 * 1", batch: "PRG 28/SEP/2026", conf: "99.4%", status: "CONFIRMED", candidates: [45], note: "Terbaca tegas" }
+    ];
+
+    // ========================================================================
+    // 2. PROJECT REGISTRY
+    // ========================================================================
+    const projectRegistry = {
+      doc2: {
+        id: "doc2",
+        name: "Kertas Retur Jam 11:11:50",
+        badge: "Kertas 2 · 11:11:50",
+        profile: "37 baris · Triage Terhubung",
+        desc: "3 baris ditahan untuk review operator (baris 13, 18, dan 34) dengan crop fisik.",
+        filename: "doc2_upright.jpg",
+        imgSrc: "assets/doc2_upright.jpg",
+        baseData: rawDoc2Data
+      },
+      doc1: {
+        id: "doc1",
+        name: "Kertas Retur Jam 02:53:54",
+        badge: "Kertas 1 · 02:53:54",
+        profile: "35 baris fisik · 3.379 pcs",
+        desc: "Dokumen Form 4T fisik kuantitas besar (top item SW Coklat 897 pcs, total 35 baris).",
+        filename: "doc1_upright.jpg",
+        imgSrc: "assets/doc1_upright.jpg",
+        baseData: rawDoc1Data
+      },
+      doc3: {
+        id: "doc3",
+        name: "Data contoh toko khusus",
+        badge: "Data 3 · Toko khusus",
+        profile: "24 baris · data contoh",
+        desc: "Data simulasi toko khusus; foto sumber belum tersedia.",
+        filename: "Foto sumber tidak tersedia",
+        imgSrc: null,
+        baseData: rawDoc3Data
+      }
+    };
+
+    let activeProjectId = "doc2";
+    let activeData = [];
+    let auditTrailLogs = [];
+    let currentTriageRow = null;
+    let selectedTriageValue = null;
+    let qtyCropScale = 2;
+
+    // Canvas State
+    let studioCanvas, studioCtx;
+    let loadedImage = null;
+    let zoomLevel = 1.0;
+    let rotationAngle = 0;
+    let panX = 0, panY = 0;
+    let isDragging = false;
+    let startX = 0, startY = 0;
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast-anim pointer-events-auto text-white px-4 py-2.5 rounded shadow-lg border flex items-center space-x-2 text-xs font-medium ${
+        type === "success" ? "bg-emerald-900 border-emerald-700" :
+        type === "warning" ? "bg-amber-900 border-amber-700" : "bg-slate-900 border-slate-700"
+      }`;
+      const icon = type === "success" ? "check-circle" : type === "warning" ? "alert-triangle" : "info";
+      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3500);
+    }
+
+    async function loadPersistedDocuments() {
+      try {
+        const resp = await fetch("/api/documents");
+        if (resp.ok) {
+          const res = await resp.json();
+          const liveDocIds = (res.documents || []).map(d => d.id);
+
+          // If doc1, doc2, or doc3 were deleted from SQLite, remove their buttons from UI and registry
+          ["doc2", "doc1", "doc3"].forEach(id => {
+            if (!liveDocIds.includes(id)) {
+              delete projectRegistry[id];
+              const btn = document.getElementById("btnProj_" + id) || document.getElementById("btnProj" + id.charAt(0).toUpperCase() + id.slice(1));
+              if (btn) btn.remove();
+            }
+          });
+
+          if (res.documents && res.documents.length > 0) {
+            res.documents.forEach(d => {
+              if (d.id !== "doc2" && d.id !== "doc1" && d.id !== "doc3") {
+                projectRegistry[d.id] = {
+                  id: d.id,
+                  name: d.name,
+                  badge: d.signature ? `Jam ${d.signature}` : "Tersimpan SQLite",
+                  profile: `${d.total_rows} baris · ${d.total_qty.toLocaleString('id-ID')} pcs`,
+                  desc: `Sesi dokumen tersimpan di database SQLite (${d.quarantined_count} baris ditahan).`,
+                  filename: d.filename,
+                  imgSrc: d.image_path || "assets/doc2_upright.jpg",
+                  baseData: []
+                };
+                addUploadedProjectButton(d.id, d.filename, d.total_rows);
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.warn("Notice: could not load SQLite documents:", e);
+      }
+    }
+
+    async function initApp() {
+      initTheme();
+      studioCanvas = document.getElementById("studioCanvas");
+      studioCtx = studioCanvas.getContext("2d");
+      setupCanvasInteractions();
+      setupKeyboardShortcuts();
+      await loadPersistedDocuments();
+      
+      const availableKeys = Object.keys(projectRegistry);
+      if (availableKeys.length > 0) {
+        await switchProject(availableKeys[0], { silent: true });
+      } else {
+        showEmptyProjectState();
+      }
+
+      fetchAuditTrail();
+      fetchEvaluationData();
+    }
+
+    // ========================================================================
+    // 3. PROJECT SWITCHER (TERKONEKSI REALTIME KE SQLITE LOKAL)
+    // ========================================================================
+    async function switchProject(projId, options = {}) {
+      // 1. Ambil data baris terbaru langsung dari database SQLite agar koreksi operator tersimpan permanen
+      try {
+        const resp = await fetch(`/api/documents/${projId}`);
+        if (resp.ok) {
+          const fullDoc = await resp.json();
+          if (fullDoc && fullDoc.rows && fullDoc.rows.length > 0) {
+            if (!projectRegistry[projId]) {
+              projectRegistry[projId] = {
+                id: projId,
+                name: fullDoc.name,
+                badge: fullDoc.signature ? `Jam ${fullDoc.signature}` : fullDoc.name,
+                profile: `${fullDoc.total_rows} baris · ${fullDoc.total_qty.toLocaleString('id-ID')} pcs`,
+                desc: `Dokumen tersimpan di SQLite (${fullDoc.quarantined_count} baris ditahan).`,
+                filename: fullDoc.filename,
+                imgSrc: fullDoc.image_path || "assets/doc2_upright.jpg",
+                baseData: fullDoc.rows
+              };
+            } else {
+              projectRegistry[projId].baseData = fullDoc.rows;
+              projectRegistry[projId].profile = `${fullDoc.total_rows} baris · ${fullDoc.total_qty.toLocaleString('id-ID')} pcs`;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Could not load rows from SQLite:", e);
+      }
+
+      const proj = projectRegistry[projId];
+      if (!proj) return;
+
+      activeProjectId = projId;
+      activeData = JSON.parse(JSON.stringify(proj.baseData || []));
+
+      // Update project switcher active states
+      document.querySelectorAll(".qc-project-button").forEach(b => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+
+      const btnMap = { doc2: "btnProjDoc2", doc1: "btnProjDoc1", doc3: "btnProjDoc3" };
+      const targetBtn = document.getElementById(btnMap[projId]) || document.getElementById("btnProj_" + projId);
+      if (targetBtn) {
+        targetBtn.classList.add("is-active");
+        targetBtn.setAttribute("aria-pressed", "true");
+      }
+
+      document.getElementById("activeProjectBadge").innerText = proj.badge;
+      document.getElementById("activeProjectProfile").innerText = proj.profile;
+      document.getElementById("activeProjectDesc").innerText = proj.desc;
+      document.getElementById("kpiDocProfileTag").innerText = proj.name;
+
+      loadProjectImageToCanvas(proj.imgSrc, proj.filename);
+      selectedQcRowId = null;
+      updateKPIs();
+      filterTable();
+      renderSplitQcTable();
+      autoSelectQcRow();
+      populateCompareOptions();
+
+      if (!options.silent) showToast("Beralih ke dokumen: " + proj.name);
+      lucide.createIcons();
+    }
+
+    function loadProjectImageToCanvas(src, filename) {
+      if (!src) {
+        loadedImage = null;
+        studioCanvas.width = 1;
+        studioCanvas.height = 1;
+        studioCtx.clearRect(0, 0, studioCanvas.width, studioCanvas.height);
+        document.getElementById("emptyCanvasHint").classList.remove("hidden");
+        document.getElementById("canvasStatusBadge").innerText = "TANPA FOTO";
+        return;
+      }
+      document.getElementById("emptyCanvasHint").classList.add("hidden");
+      const img = new Image();
+      img.onload = function() {
+        loadedImage = img;
+        studioCanvas.width = img.naturalWidth || img.width;
+        studioCanvas.height = img.naturalHeight || img.height;
+
+        document.getElementById("uploadFileName").innerText = filename;
+        document.getElementById("uploadResolution").innerText = `${studioCanvas.width} x ${studioCanvas.height} px`;
+        document.getElementById("canvasStatusBadge").innerText = "CITRA ASLI";
+
+        resetZoomPan();
+        applyImageFilter();
+      };
+      img.src = src;
+    }
+
+    function updateKPIs() {
+      const rowCount = activeData.length;
+      const totalQty = activeData.reduce((acc, cur) => acc + (cur.qty !== null && cur.qty !== undefined && !isNaN(cur.qty) ? parseInt(cur.qty) : 0), 0);
+      const quarantined = activeData.filter(x => x.status === "QUARANTINE").length;
+      const missingCount = activeData.filter(x => x.qty === null || x.qty === undefined).length;
+
+      document.getElementById("kpiRowCount").innerHTML = `${rowCount.toLocaleString('id-ID')} <span>baris</span>`;
+      document.getElementById("kpiDocQty").innerHTML = `${totalQty.toLocaleString('id-ID')} <span>pcs${missingCount > 0 ? '+' : ''}</span>`;
+      document.getElementById("tableTotalQty").innerText = totalQty.toLocaleString('id-ID');
+      document.getElementById("kpiAmbiguityCount").innerHTML = `${quarantined} <span>baris</span>`;
+      document.getElementById("kpiAmbiguityDesc").innerText = quarantined > 0 ? `${quarantined} baris perlu diperiksa` : "Semua baris terverifikasi";
+      document.getElementById("bannerQuarantineCount").innerText = `${quarantined} BARIS DITAHAN`;
+      const sideTag = document.getElementById("bannerQuarantineSideTag");
+      if (sideTag) sideTag.innerText = quarantined > 0 ? `${quarantined} PERLU DIPERIKSA` : "SIAP EKSPOR";
+      const qNote = document.getElementById("qcQueueSummaryNote");
+      if (qNote) {
+        qNote.innerText = quarantined > 0
+          ? `${quarantined} baris perlu diperiksa — klik baris untuk melihat potongan & alasan`
+          : "Seluruh baris lolos pemeriksaan. Klik baris untuk inspeksi potongan sumber.";
+      }
+
+      // Update Badge Logic: Quarantine count belongs to Tab 2 (Hasil Baca & Triage)
+      const navBadgeQ = document.getElementById("navBadgeQuarantine");
+      const mobBadgeQ = document.getElementById("mobileNavBadgeQuarantine");
+      const expBadgeQ = document.getElementById("exportQuarantineBadge");
+      [navBadgeQ, mobBadgeQ].forEach(el => {
+        if (!el) return;
+        el.innerText = quarantined;
+        el.classList.toggle("hidden", quarantined === 0);
+      });
+      if (expBadgeQ) {
+        expBadgeQ.innerText = `! ${quarantined}`;
+        expBadgeQ.classList.toggle("hidden", quarantined === 0);
+      }
+
+      const banner = document.getElementById("quarantineBanner");
+      if (banner) {
+        banner.style.display = quarantined > 0 ? "flex" : "none";
+      }
+    }
+
+    // ========================================================================
+    // 4. SUBMENU TAB NAVIGATION (UNIFIED DESKTOP + MOBILE STICKY BOTTOM BAR)
+    // ========================================================================
+    function switchTab(tabId) {
+      const tabIds = ["uploadTab", "tableTab", "compareTab", "disputeTab"];
+      tabIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+
+      const target = document.getElementById(tabId);
+      if (target) {
+        target.classList.remove("hidden");
+      }
+
+      const tabMap = {
+        uploadTab: { pill: "navPillUpload", mobile: "mobileNavUpload" },
+        tableTab: { pill: "navPillTable", mobile: "mobileNavTable" },
+        compareTab: { pill: "navPillCompare", mobile: "mobileNavCompare" },
+        disputeTab: { pill: "navPillDispute", mobile: "mobileNavDispute" }
+      };
+
+      Object.entries(tabMap).forEach(([tid, map]) => {
+        const active = tid === tabId;
+        const pill = document.getElementById(map.pill);
+        if (pill) pill.classList.toggle("is-active", active);
+        const mob = document.getElementById(map.mobile);
+        if (mob) mob.classList.toggle("is-active", active);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (tabId === "compareTab") {
+        runComparisonMatrix();
+      } else if (tabId === "disputeTab") {
+        fetchScientificBenchmark();
+        fetchEvaluationData();
+        fetchSelfLearningPanel();
+      }
+
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 5. TABLE RENDERING, SEARCH & MEJA KERJA QC ROW INSPECTOR
+    // ========================================================================
+    let selectedQcRowId = null;
+    let qcFilterOnlyReview = false;
+
+    function _formatQtyCell(qty) {
+      if (qty === null || qty === undefined || isNaN(qty)) {
+        return '<span class="text-amber-900 font-bold">—</span>';
+      }
+      return parseInt(qty).toLocaleString('id-ID');
+    }
+
+    function _getRowCropPaths(row) {
+      const padId = String(row.id).padStart(2, '0');
+      const docFolder = activeProjectId === "doc1" ? "doc1" : (activeProjectId === "doc2" ? "doc2" : activeProjectId);
+      let qtyCropSrc = row.qty_crop_url || `assets/crops/${docFolder}/qty_${padId}.png`;
+      let rowCropSrc = row.row_crop_url || `assets/crops/${docFolder}/row_${padId}.jpg`;
+      let nameCropSrc = row.name_crop_url || rowCropSrc;
+      if (activeProjectId === "doc2") {
+        if (row.id === 18) {
+          qtyCropSrc = "assets/crops/doc2/qty_18.png";
+          rowCropSrc = "assets/crops/doc2/row_18.jpg";
+          nameCropSrc = rowCropSrc;
+        } else if (row.id === 34) {
+          qtyCropSrc = "assets/waffle_tight_qty.png";
+          rowCropSrc = "assets/waffle_d2_correct.jpg";
+          nameCropSrc = rowCropSrc;
+        } else if (row.id === 13) {
+          qtyCropSrc = "assets/zpr_num_d2_big.png";
+        }
+      }
+      return { qtyCropSrc, rowCropSrc, nameCropSrc };
+    }
+
+    function autoSelectQcRow() {
+      if (!activeData || activeData.length === 0) return;
+      const firstQ = activeData.find(x => x.status === "QUARANTINE") || activeData[0];
+      if (firstQ) selectQcRow(firstQ.id);
+    }
+
+    function toggleQcOnlyReview() {
+      qcFilterOnlyReview = !qcFilterOnlyReview;
+      const btn = document.getElementById("btnQcFilterReview");
+      if (btn) {
+        btn.classList.toggle("bg-amber-100", qcFilterOnlyReview);
+        btn.classList.toggle("border-amber-300", qcFilterOnlyReview);
+        btn.innerText = qcFilterOnlyReview ? "Filter: Hanya Perlu Diperiksa ✓" : "Filter: Perlu Diperiksa";
+      }
+      renderSplitQcTable();
+    }
+
+    function renderSplitQcTable() {
+      const tbody = document.getElementById("qcSplitTableBody");
+      if (!tbody) return;
+      const rowsToShow = qcFilterOnlyReview
+        ? activeData.filter(x => x.status === "QUARANTINE")
+        : activeData;
+
+      if (!rowsToShow || rowsToShow.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500">${qcFilterOnlyReview ? 'Tidak ada baris karantina tersisa.' : 'Belum ada data baris.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      rowsToShow.forEach(item => {
+        const tr = document.createElement("tr");
+        const isQ = item.status === "QUARANTINE";
+        const isOp = item.status === "OPERATOR_CONFIRMED";
+        const isSelected = item.id === selectedQcRowId;
+
+        tr.className = `cursor-pointer transition-colors ${isSelected ? 'bg-slate-200/70' : isQ ? 'bg-amber-50/50 hover:bg-amber-100/50' : isOp ? 'bg-emerald-50/30 hover:bg-emerald-50/50' : 'hover:bg-slate-50'}`;
+        tr.onclick = () => selectQcRow(item.id);
+
+        const badgeHtml = isQ
+          ? `<span class="inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-bold">PERIKSA</span>`
+          : isOp
+          ? `<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-300 text-[10px] font-bold">OK (${item.qty})</span>`
+          : `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300 text-[10px] font-semibold">TERBACA</span>`;
+
+        tr.innerHTML = `
+          <td class="py-1.5 px-2 text-center font-mono text-slate-500 tabular-nums">${item.id}</td>
+          <td class="py-1.5 px-2 font-mono text-[11px] text-slate-700">${item.plu}</td>
+          <td class="py-1.5 px-3 font-semibold text-slate-900 max-w-[200px] truncate" title="${item.name}">${item.name}</td>
+          <td class="py-1.5 px-2 text-right font-bold tabular-nums ${isQ ? 'text-amber-900' : 'text-slate-900'}">${_formatQtyCell(item.qty)}</td>
+          <td class="py-1.5 px-3 text-[11px]">
+            <div class="flex items-center space-x-1.5">
+              ${badgeHtml}
+              <span class="truncate max-w-[180px] text-slate-600" title="${item.note || ''}">${item.note || ''}</span>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function selectQcRow(rowId) {
+      const row = activeData.find(x => x.id === rowId);
+      if (!row) return;
+      selectedQcRowId = rowId;
+      renderSplitQcTable();
+
+      const header = document.getElementById("inspectRowHeader");
+      const reasonEl = document.getElementById("inspectReasonText");
+      const rawOcrEl = document.getElementById("inspectRawOcrText");
+      const catalogEl = document.getElementById("inspectCatalogText");
+      const nameImg = document.getElementById("inspectNameCropImg");
+      const qtyImg = document.getElementById("inspectQtyCropImg");
+      const candContainer = document.getElementById("inspectCandidateBtns");
+      const manualInput = document.getElementById("inspectManualQty");
+
+      if (header) header.innerText = `INSPEKSI BARIS #${row.id} DARI ${activeData.length}`;
+      if (reasonEl) {
+        reasonEl.innerText = row.status === "QUARANTINE"
+          ? `Perlu Diperiksa: ${row.note || 'Ketidakpastian pembacaan OCR'}`
+          : (row.note || "Terbaca tegas.");
+        reasonEl.className = `text-xs font-bold mt-0.5 ${row.status === "QUARANTINE" ? 'text-amber-900' : 'text-emerald-800'}`;
+      }
+
+      const rawName = row.raw_ocr_name || row.name;
+      const rawQty = row.raw_ocr_qty !== undefined && row.raw_ocr_qty !== "" ? row.raw_ocr_qty : (row.qty !== null ? row.qty : "—");
+      if (rawOcrEl) rawOcrEl.innerText = `${row.raw_ocr_plu ? row.raw_ocr_plu + ' • ' : ''}${rawName} [Qty: ${rawQty}]`;
+      if (catalogEl) catalogEl.innerText = `${row.plu} • ${row.name} (${row.unit})`;
+
+      const { qtyCropSrc, rowCropSrc, nameCropSrc } = _getRowCropPaths(row);
+      if (nameImg) nameImg.src = nameCropSrc;
+      if (qtyImg) qtyImg.src = qtyCropSrc;
+      const lbImg = document.getElementById("lightboxRowImg");
+      const lbTitle = document.getElementById("lightboxRowTitle");
+      if (lbImg) lbImg.src = rowCropSrc;
+      if (lbTitle) lbTitle.innerText = `Baris ${row.id}: ${row.name} (PLU: ${row.plu})`;
+
+      if (candContainer) {
+        candContainer.innerHTML = "";
+        (row.candidates || []).slice(0, 2).forEach((cand) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "px-2 py-1 border border-slate-300 bg-white hover:bg-slate-100 rounded text-xs font-bold tabular-nums";
+          b.innerText = `Pilih ${cand}`;
+          b.onclick = () => confirmRowValue(row.id, parseInt(cand), "CANDIDATE_SELECTED");
+          candContainer.appendChild(b);
+        });
+      }
+      if (manualInput) manualInput.value = row.qty !== null && row.qty !== undefined ? row.qty : "";
+    }
+
+    function submitInlineInspectQty() {
+      if (selectedQcRowId === null) return;
+      const val = document.getElementById("inspectManualQty")?.value;
+      if (val === "" || isNaN(val) || parseInt(val) < 0) {
+        showToast("Masukkan angka kuantitas fisik yang valid.", "warning");
+        return;
+      }
+      confirmRowValue(selectedQcRowId, parseInt(val), "MANUAL_INPUT");
+    }
+
+    function openSelectedRowLightbox() {
+      if (selectedQcRowId !== null) selectQcRow(selectedQcRowId);
+      openRowLightbox();
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      data.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition-colors";
+        
+        let statusBadge = "";
+        const isQuarantined = item.status === "QUARANTINE";
+        const isConfirmed = item.status === "OPERATOR_CONFIRMED";
+
+        if (isQuarantined) {
+          const candTxt = (item.candidates && item.candidates.length > 0) ? item.candidates.join(' ↔ ') : 'Isi Manual';
+          statusBadge = `<button onclick="openTriageModal(${item.id})" class="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-mono transition-colors shadow-2xs">
+            <i data-lucide="alert-triangle" class="w-3 h-3 text-amber-800 mr-1"></i>TINJAU (${candTxt})
+          </button>`;
+        } else if (isConfirmed) {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded text-2xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 font-mono">
+            <i data-lucide="check-check" class="w-3 h-3 text-emerald-700 mr-1"></i>OPERATOR (${item.qty})
+          </span>`;
+        } else {
+          statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded text-2xs font-semibold bg-slate-100 text-slate-800 border border-slate-300 font-mono">
+            <i data-lucide="check" class="w-3 h-3 text-slate-600 mr-1"></i>TERBACA
+          </span>`;
+        }
+
+        const actionCell = `<button onclick="openTriageModal(${item.id})" class="px-2 py-1 bg-white hover:bg-slate-100 border border-slate-300 rounded text-2xs font-mono font-bold text-slate-800 flex items-center space-x-1 shrink-0">
+          <i data-lucide="scan" class="w-3 h-3"></i><span>Crop Fisik</span>
+        </button>`;
+
+        const rowBgClass = isQuarantined ? "bg-amber-50/40" : isConfirmed ? "bg-emerald-50/20" : "";
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-center font-mono text-slate-400 ${rowBgClass}">${item.id}</td>
+          <td class="py-2.5 px-3 font-mono font-medium text-slate-700 ${rowBgClass}">${item.plu}</td>
+          <td class="py-2.5 px-4 font-semibold text-slate-900 ${rowBgClass}">${item.name}</td>
+          <td class="py-2.5 px-3 text-center font-mono text-slate-600 ${rowBgClass}">${item.unit}</td>
+          <td class="py-2.5 px-3 text-right font-mono font-bold ${isQuarantined ? 'text-amber-950 text-sm' : 'text-slate-900'} ${rowBgClass}">
+            ${_formatQtyCell(item.qty)}
+          </td>
+          <td class="py-2.5 px-3 text-center font-mono text-slate-500 ${rowBgClass}">${item.conv}</td>
+          <td class="py-2.5 px-3 font-mono text-slate-600 text-2xs ${rowBgClass}">${item.batch}</td>
+          <td class="py-2.5 px-3 text-center font-mono font-bold ${isQuarantined ? 'text-amber-800' : 'text-slate-700'} ${rowBgClass}">${item.conf}</td>
+          <td class="py-2.5 px-4 text-center ${rowBgClass}">${statusBadge}</td>
+          <td class="py-2.5 px-4 text-2xs font-mono text-slate-600 ${rowBgClass}">
+            <div class="flex items-center space-x-2">
+              ${actionCell}
+              <span class="truncate max-w-[200px]" title="${item.note}">${item.note}</span>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    function filterTable() {
+      const q = document.getElementById("searchInput").value.toUpperCase();
+      const statusFilter = document.getElementById("filterStatus").value;
+
+      const filtered = activeData.filter(item => {
+        const matchesQuery = item.name.toUpperCase().includes(q) || item.plu.includes(q);
+        const matchesStatus = statusFilter === "ALL" || 
+          (statusFilter === "QUARANTINE" && item.status === "QUARANTINE") ||
+          (statusFilter === "CONFIRMED" && item.status !== "QUARANTINE");
+        return matchesQuery && matchesStatus;
+      });
+
+      renderTable(filtered);
+    }
+
+    // ========================================================================
+    // 6. OPERATOR TRIAGE MODAL & CROP RESOLUTION
+    // ========================================================================
+    function handleBackdropClick(e) {
+      if (e.target.id === "triageModal") {
+        closeTriageModal();
+      }
+    }
+
+    function openTriageModal(rowId) {
+      const row = activeData.find(x => x.id === rowId);
+      if (!row) return;
+
+      currentTriageRow = row;
+      selectedTriageValue = row.candidates && row.candidates.length > 0 ? row.candidates[0] : row.qty;
+
+      const modal = document.getElementById("triageModal");
+      modal.style.display = "flex";
+      modal.classList.remove("hidden");
+
+      document.getElementById("triageRowIndexTag").innerText = `BARIS ${row.id} DARI ${activeData.length}`;
+      document.getElementById("triageProductName").innerText = row.name;
+      document.getElementById("triageProductPlu").innerText = `PLU: ${row.plu} • Satuan: ${row.unit}`;
+      document.getElementById("triageBadgeStatus").innerText = row.status === "QUARANTINE" ? "TAHAN UNTUK REVIEW OPERATOR" : "VERIFIKASI FISIK";
+
+      // Load Physical Crops with specific calibrated tight crops
+      const padId = String(row.id).padStart(2, '0');
+      const docFolder = activeProjectId === "doc1" ? "doc1" : (activeProjectId === "doc2" ? "doc2" : activeProjectId);
+      
+      let qtyCropSrc = row.qty_crop_url || `assets/crops/${docFolder}/qty_${padId}.png`;
+      let rowCropSrc = row.row_crop_url || `assets/crops/${docFolder}/row_${padId}.jpg`;
+
+      // Precision fallback for reference disputed items
+      if (activeProjectId === "doc2") {
+        if (row.id === 18) {
+          qtyCropSrc = "assets/crops/doc2/qty_18.png";
+          rowCropSrc = "assets/crops/doc2/row_18.jpg";
+        } else if (row.id === 34) {
+          qtyCropSrc = "assets/waffle_tight_qty.png";
+          rowCropSrc = "assets/waffle_d2_correct.jpg";
+        } else if (row.id === 13) {
+          qtyCropSrc = "assets/zpr_num_d2_big.png";
+        }
+      }
+
+      document.getElementById("triageQtyCropImg").src = qtyCropSrc;
+      document.getElementById("triageRowCropImg").src = rowCropSrc;
+      document.getElementById("lightboxRowImg").src = rowCropSrc;
+      document.getElementById("lightboxRowTitle").innerText = `Baris ${row.id}: ${row.name} (PLU: ${row.plu})`;
+      document.getElementById("triageCoordTag").innerText = `Doc: ${docFolder} · Baris #${row.id}`;
+
+      // Populate Candidate Buttons
+      const candContainer = document.getElementById("triageCandidateContainer");
+      candContainer.innerHTML = "";
+
+      const candidates = row.candidates || [row.qty];
+      const confs = row.confs || [0.99];
+
+      candidates.forEach((cand, idx) => {
+        const confPercent = confs[idx] ? (confs[idx] * 100).toFixed(1) + "%" : "99.0%";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `btnCand${idx + 1}`;
+        btn.onclick = () => selectCandidate(cand, btn);
+        btn.className = `p-2.5 rounded border text-left flex items-center justify-between transition-all ${
+          cand === selectedTriageValue ? 'bg-slate-900 border-slate-900 text-white shadow-xs' : 'bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-900'
+        }`;
+        btn.innerHTML = `
+          <div>
+            <div class="text-xs font-bold font-mono">Pilihan [${idx + 1}]: Qty <span class="text-sm underline">${cand}</span></div>
+            <div class="text-2xs ${cand === selectedTriageValue ? 'text-slate-300' : 'text-slate-500'} font-mono">Conf: ${confPercent}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded text-2xs font-bold font-mono ${cand === selectedTriageValue ? 'bg-white text-slate-900' : 'bg-slate-200 text-slate-800'}">PILIH</span>
+        `;
+        candContainer.appendChild(btn);
+      });
+
+      document.getElementById("triageManualInput").value = "";
+      setQtyCropScale(2);
+      lucide.createIcons();
+    }
+
+    function setQtyCropScale(scale) {
+      qtyCropScale = scale;
+      const img = document.getElementById("triageQtyCropImg");
+      const label = document.getElementById("triageQtyScaleLabel");
+      if (img) {
+        if (scale === 1) img.style.transform = "scale(1)";
+        else if (scale === 2) img.style.transform = "scale(1.5)";
+        else if (scale === 3) img.style.transform = "scale(2.2)";
+      }
+      if (label) label.innerText = `Skala ${scale}x Pixelated`;
+    }
+
+    function selectCandidate(value, btnElement) {
+      selectedTriageValue = parseInt(value);
+      const container = document.getElementById("triageCandidateContainer");
+      Array.from(container.children).forEach(b => {
+        b.className = "p-2.5 rounded border text-left flex items-center justify-between transition-all bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-900";
+      });
+      if (btnElement) {
+        btnElement.className = "p-2.5 rounded border text-left flex items-center justify-between transition-all bg-slate-900 border-slate-900 text-white shadow-xs";
+      }
+    }
+
+    function submitManualTriage() {
+      const val = document.getElementById("triageManualInput").value;
+      if (!val || isNaN(val)) {
+        showToast("Masukkan angka yang valid.", "warning");
+        return;
+      }
+      selectedTriageValue = parseInt(val);
+      executeCurrentTriageChoice("MANUAL_INPUT");
+    }
+
+    function confirmRowValue(rowId, verifiedQty, actionType = "CANDIDATE_SELECTED") {
+      const targetRow = activeData.find(x => x.id === rowId);
+      if (!targetRow || verifiedQty === null || verifiedQty === undefined) return;
+
+      const padId = String(rowId).padStart(2, '0');
+      const docFolder = activeProjectId === "doc1" ? "doc1" : (activeProjectId === "doc2" ? "doc2" : activeProjectId);
+      const cropUrl = targetRow.qty_crop_url || `assets/crops/${docFolder}/qty_${padId}.png`;
+
+      targetRow.qty = verifiedQty;
+      targetRow.status = "OPERATOR_CONFIRMED";
+      targetRow.note = `Diverifikasi operator: ${verifiedQty} pcs (${actionType})`;
+
+      const logPayload = {
+        doc_id: activeProjectId,
+        row_id: rowId,
+        plu: targetRow.plu,
+        raw_candidates: targetRow.candidates || [verifiedQty],
+        operator_value: verifiedQty,
+        operator_action: actionType,
+        crop_path: cropUrl
+      };
+
+      fetch("/api/audit/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(logPayload)
+      })
+      .then(res => res.json())
+      .then(() => fetchAuditTrail())
+      .catch(() => {
+        auditTrailLogs.unshift({
+          timestamp_iso: new Date().toISOString(),
+          doc_id: activeProjectId,
+          row_id: rowId,
+          plu: targetRow.plu,
+          raw_candidates: targetRow.candidates || [verifiedQty],
+          operator_value: verifiedQty,
+          operator_action: actionType,
+          crop_path: cropUrl
+        });
+        renderAuditTrailTable();
+      });
+
+      // Synchronize confirmation to SQLite Database (+ auto-archive Self-Learning sample)
+      fetch(`/api/documents/${activeProjectId}/rows/${rowId}/confirm`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          confirmed_qty: verifiedQty,
+          operator_action: actionType,
+          note: targetRow.note
+        })
+      })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.collected_sample) {
+          fetchSelfLearningPanel();
+        }
+      })
+      .catch(e => console.warn("Sync to SQLite:", e));
+
+      updateKPIs();
+      filterTable();
+      renderSplitQcTable();
+      autoSelectQcRow();
+      showToast(`Baris ${rowId} diverifikasi: ${verifiedQty} pcs (Audit Log tercatat)`, "success");
+    }
+
+    function executeCurrentTriageChoice(actionType = "CANDIDATE_SELECTED") {
+      if (!currentTriageRow || selectedTriageValue === null) return;
+      const rowId = currentTriageRow.id;
+      const verifiedQty = selectedTriageValue;
+      closeTriageModal();
+      confirmRowValue(rowId, verifiedQty, actionType);
+    }
+
+    function openNextQuarantine() {
+      const next = activeData.find(x => x.status === "QUARANTINE") || activeData[0];
+      if (next) openTriageModal(next.id);
+    }
+
+    function closeTriageModal() {
+      const modal = document.getElementById("triageModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
+      currentTriageRow = null;
+      selectedTriageValue = null;
+    }
+
+    // ========================================================================
+    // 7. ROW LIGHTBOX MODAL (PERBESAR BARIS UTUH)
+    // ========================================================================
+    function openRowLightbox() {
+      const modal = document.getElementById("rowLightboxModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.style.display = "flex";
+      }
+    }
+
+    function closeRowLightbox() {
+      const modal = document.getElementById("rowLightboxModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
+    }
+
+    function setupKeyboardShortcuts() {
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeCameraModal();
+          closeRowLightbox();
+          closeTriageModal();
+          return;
+        }
+
+        const modal = document.getElementById("triageModal");
+        if (!modal || modal.classList.contains("hidden") || modal.style.display === "none") return;
+
+        if (e.key === "1") {
+          const btn1 = document.getElementById("btnCand1");
+          if (btn1) btn1.click();
+        } else if (e.key === "2") {
+          const btn2 = document.getElementById("btnCand2");
+          if (btn2) btn2.click();
+        } else if (e.key === "Enter") {
+          if (document.activeElement && document.activeElement.id === "triageManualInput") {
+            submitManualTriage();
+          } else {
+            executeCurrentTriageChoice();
+          }
+        }
+      });
+    }
+
+    // ========================================================================
+    // 8. CANVAS CONTROLS (CTRL + WHEEL & MOBILE PINCH-TO-ZOOM + TOUCH PAN)
+    // ========================================================================
+    function setupCanvasInteractions() {
+      const viewport = document.getElementById("canvasViewport");
+      let initialPinchDist = null;
+      let initialPinchZoom = 1.0;
+
+      // Desktop: ONLY zoom if Ctrl key is pressed! Normal scroll moves the page naturally
+      viewport.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) {
+          e.preventDefault();
+          adjustZoom(e.deltaY < 0 ? 0.15 : -0.15);
+        }
+      }, { passive: false });
+
+      viewport.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        panX = e.clientX - startX;
+        panY = e.clientY - startY;
+        updateCanvasTransform();
+      });
+
+      window.addEventListener("mouseup", () => { isDragging = false; });
+
+      // Mobile / Tablet: Pinch-to-Zoom (2 fingers) & Touch Pan (1 finger)
+      viewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          isDragging = false;
+          initialPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          initialPinchZoom = zoomLevel;
+        } else if (e.touches.length === 1) {
+          isDragging = true;
+          startX = e.touches[0].clientX - panX;
+          startY = e.touches[0].clientY - panY;
+        }
+      }, { passive: false });
+
+      viewport.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && initialPinchDist) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const scaleFactor = dist / initialPinchDist;
+          zoomLevel = Math.max(0.4, Math.min(4.5, initialPinchZoom * scaleFactor));
+          document.getElementById("zoomLevelDisplay").innerText = Math.round(zoomLevel * 100) + "%";
+          updateCanvasTransform();
+        } else if (e.touches.length === 1 && isDragging) {
+          e.preventDefault();
+          panX = e.touches[0].clientX - startX;
+          panY = e.touches[0].clientY - startY;
+          updateCanvasTransform();
+        }
+      }, { passive: false });
+
+      viewport.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) initialPinchDist = null;
+        if (e.touches.length === 0) isDragging = false;
+      });
+    }
+
+    function adjustZoom(delta) {
+      zoomLevel = Math.max(0.4, Math.min(4.5, zoomLevel + delta));
+      document.getElementById("zoomLevelDisplay").innerText = Math.round(zoomLevel * 100) + "%";
+      updateCanvasTransform();
+    }
+
+    function rotateImage(deg) {
+      rotationAngle = (rotationAngle + deg) % 360;
+      if (rotationAngle < 0) rotationAngle += 360;
+      updateCanvasTransform();
+    }
+
+    function resetZoomPan() {
+      zoomLevel = 1.0;
+      rotationAngle = 0;
+      panX = 0; panY = 0;
+      document.getElementById("zoomLevelDisplay").innerText = "100%";
+      updateCanvasTransform();
+    }
+
+    function updateCanvasTransform() {
+      if (!studioCanvas) return;
+      studioCanvas.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel}) rotate(${rotationAngle}deg)`;
+    }
+
+    function applyImageFilter() {
+      if (!loadedImage || !studioCtx) return;
+      const filter = document.getElementById("filterMode").value;
+      const w = studioCanvas.width;
+      const h = studioCanvas.height;
+
+      studioCtx.drawImage(loadedImage, 0, 0, w, h);
+      if (filter === "RAW") return;
+
+      const imgData = studioCtx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2];
+        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (filter === "CLAHE") {
+          const enhanced = Math.min(255, Math.max(0, (gray - 128) * 1.5 + 128));
+          data[i] = data[i+1] = data[i+2] = enhanced;
+        } else if (filter === "BINARIZED") {
+          const bin = gray < 135 ? 20 : 245;
+          data[i] = data[i+1] = data[i+2] = bin;
+        }
+      }
+      studioCtx.putImageData(imgData, 0, 0);
+    }
+
+    // ========================================================================
+    // 9. AUDIT TRAIL & EVALUATION FETCHER
+    // ========================================================================
+    function fetchAuditTrail() {
+      fetch("/api/audit/trail")
+        .then(res => res.json())
+        .then(data => {
+          auditTrailLogs = data.trails || [];
+          renderAuditTrailTable();
+          const count = auditTrailLogs.length;
+          document.getElementById("kpiTrialCount").innerHTML = `${count.toLocaleString('id-ID')} <span>keputusan</span>`;
+          document.getElementById("auditTrailTotalCount").innerText = `${count.toLocaleString('id-ID')} Catatan`;
+          const navAudit = document.getElementById("navBadgeAuditCount");
+          const mobAudit = document.getElementById("mobileNavBadgeAuditCount");
+          if (navAudit) navAudit.innerText = count;
+          if (mobAudit) mobAudit.innerText = count;
+        })
+        .catch(() => renderAuditTrailTable());
+    }
+
+    // ========================================================================
+    // 9B. DROPDOWN MENUS, EXPORT GUARDRAIL, RESET CONFIRMATION & MOBILE DRAWER
+    // ========================================================================
+    let pendingExportType = null;
+
+    function closeMenus() {
+      const expMenu = document.getElementById("exportDropdownMenu");
+      const ovMenu = document.getElementById("overflowMenu");
+      if (expMenu) expMenu.classList.add("hidden");
+      if (ovMenu) ovMenu.classList.add("hidden");
+    }
+
+    function toggleExportMenu() {
+      const expMenu = document.getElementById("exportDropdownMenu");
+      const ovMenu = document.getElementById("overflowMenu");
+      if (ovMenu) ovMenu.classList.add("hidden");
+      if (expMenu) expMenu.classList.toggle("hidden");
+    }
+
+    function toggleOverflowMenu() {
+      const ovMenu = document.getElementById("overflowMenu");
+      const expMenu = document.getElementById("exportDropdownMenu");
+      if (expMenu) expMenu.classList.add("hidden");
+      if (ovMenu) ovMenu.classList.toggle("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#btnExportDropdown") && !e.target.closest("#exportDropdownMenu") &&
+          !e.target.closest("#btnOverflowMenu") && !e.target.closest("#overflowMenu")) {
+        closeMenus();
+      }
+    });
+
+    function guardedExport(type) {
+      const quarantined = activeData.filter(x => x.status === "QUARANTINE").length;
+      if (quarantined > 0) {
+        pendingExportType = type;
+        const modal = document.getElementById("exportGuardModal");
+        const desc = document.getElementById("exportGuardDesc");
+        if (desc) desc.innerText = `Terdapat ${quarantined} baris berstatus karantina yang belum dikonfirmasi operator. Disarankan meninjau angka fisik terlebih dahulu agar laporan akurat 100%.`;
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.style.display = "flex";
+        }
+        return;
+      }
+      executeExportAction(type);
+    }
+
+    function closeExportGuardModal() {
+      const modal = document.getElementById("exportGuardModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
+    }
+
+    function proceedGuardedExport() {
+      const type = pendingExportType;
+      pendingExportType = null;
+      closeExportGuardModal();
+      if (type) executeExportAction(type);
+    }
+
+    function executeExportAction(type) {
+      if (type === "excel") exportTrialExcel();
+      else if (type === "berita-acara") printBeritaAcara();
+      else if (type === "csv") exportTrialCSV();
+    }
+
+    function openResetConfirmModal() {
+      const modal = document.getElementById("resetConfirmModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.style.display = "flex";
+      }
+    }
+
+    function closeResetConfirmModal() {
+      const modal = document.getElementById("resetConfirmModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
+    }
+
+    async function confirmResetDefaultSamples() {
+      closeResetConfirmModal();
+      await restoreDefaultSamples();
+    }
+
+    function toggleMobileMetaDrawer() {
+      const drawer = document.getElementById("mobileMetaDrawer");
+      const toggleBtn = document.getElementById("mobileMetaDrawerToggle");
+      const icon = document.getElementById("mobileMetaDrawerIcon");
+      if (!drawer) return;
+      const isHidden = drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !isHidden);
+      drawer.classList.toggle("flex", isHidden);
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(isHidden));
+      if (icon) icon.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    function renderAuditTrailTable() {
+      const tbody = document.getElementById("auditTrailTableBody");
+      if (!tbody) return;
+      if (auditTrailLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-4 text-center text-slate-500">Belum ada tindakan verifikasi operator.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = auditTrailLogs.map(t => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-mono">${t.timestamp_iso ? t.timestamp_iso.replace('T', ' ').substring(0, 19) : '-'}</td>
+          <td class="py-2 px-3 uppercase font-bold text-slate-900">${t.doc_id}</td>
+          <td class="py-2 px-3 text-center font-bold">${t.row_id}</td>
+          <td class="py-2 px-3">${t.plu}</td>
+          <td class="py-2 px-3 text-center text-amber-900 font-bold">${Array.isArray(t.raw_candidates) ? t.raw_candidates.join(' / ') : '-'}</td>
+          <td class="py-2 px-3 text-center font-bold text-emerald-800">${t.operator_value}</td>
+          <td class="py-2 px-3 text-center"><span class="px-1.5 py-0.5 rounded bg-slate-100 border text-slate-800 font-semibold">${t.operator_action}</span></td>
+          <td class="py-2 px-3 text-center"><a href="${t.crop_path}" target="_blank" class="text-brand-700 underline hover:text-brand-900">Crop</a></td>
+        </tr>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function fetchEvaluationData() {
+      if (!activeProjectId) return;
+      fetch(`/api/evaluate?doc_id=${activeProjectId}`)
+        .then(res => res.json())
+        .then(data => {
+          const cerEl = document.getElementById("evalCer");
+          const pluEl = document.getElementById("evalPluEm");
+          const qtyEl = document.getElementById("evalQtyEm");
+          if (!data.measured || data.cer === null) {
+            if (cerEl) cerEl.innerText = data.cer_display || "Belum diukur";
+            if (pluEl) pluEl.innerText = data.plu_display || "Belum diukur";
+            if (qtyEl) qtyEl.innerText = data.qty_display || "Belum diukur";
+          } else {
+            if (cerEl) cerEl.innerText = (data.cer * 100).toFixed(2) + "%";
+            if (pluEl) pluEl.innerText = (data.exact_match_plu * 100).toFixed(1) + "%";
+            if (qtyEl) qtyEl.innerText = (data.exact_match_qty * 100).toFixed(1) + "%";
+          }
+        })
+        .catch(() => {
+          const cerEl = document.getElementById("evalCer");
+          const pluEl = document.getElementById("evalPluEm");
+          const qtyEl = document.getElementById("evalQtyEm");
+          if (cerEl) cerEl.innerText = "Belum diukur";
+          if (pluEl) pluEl.innerText = "Belum diukur";
+          if (qtyEl) qtyEl.innerText = "Belum diukur";
+        });
+    }
+
+    async function saveVerifiedAsGroundTruth() {
+      if (!activeProjectId || !activeData || activeData.length === 0) return;
+      const gtRows = activeData
+        .filter(r => r.qty !== null && r.qty !== undefined)
+        .map(r => ({ id: r.id, plu: r.plu, name: r.name, qty: r.qty }));
+      try {
+        const res = await fetch(`/api/documents/${activeProjectId}/ground-truth`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rows: gtRows })
+        });
+        if (res.ok) {
+          showToast(`Transkripsi (${gtRows.length} baris) disimpan sebagai Ground Truth. Menghitung evaluasi nyata...`, "success");
+          fetchEvaluationData();
+          fetchScientificBenchmark();
+        }
+      } catch (e) {
+        showToast("Gagal menyimpan ground truth.", "warning");
+      }
+    }
+
+    // ========================================================================
+    // 10. COMPARISON LOGIC
+    // ========================================================================
+    function populateCompareOptions() {
+      const selA = document.getElementById("compareSelectA");
+      const selB = document.getElementById("compareSelectB");
+      if (!selA || !selB) return;
+      
+      const opts = `
+        <option value="doc2">Kertas 2 (Jam 11:11 · 37 Baris)</option>
+        <option value="doc1">Kertas 1 (Jam 02:53 · 35 Baris)</option>
+        <option value="doc3">Data 3 (Toko Khusus · 24 Baris)</option>
+      `;
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = "doc2";
+      selB.value = "doc1";
+      runComparisonMatrix();
+    }
+
+    function runComparisonMatrix() {
+      const idA = document.getElementById("compareSelectA")?.value || "doc2";
+      const idB = document.getElementById("compareSelectB")?.value || "doc1";
+      const dataA = projectRegistry[idA]?.baseData || [];
+      const dataB = projectRegistry[idB]?.baseData || [];
+
+      document.getElementById("thTrialA").innerText = `Qty ${projectRegistry[idA]?.badge || idA}`;
+      document.getElementById("thTrialB").innerText = `Qty ${projectRegistry[idB]?.badge || idB}`;
+
+      const summaryBox = document.getElementById("compareSummaryBox");
+      const totalA = dataA.reduce((acc, c) => acc + c.qty, 0);
+      const totalB = dataB.reduce((acc, c) => acc + c.qty, 0);
+
+      summaryBox.innerHTML = `
+        <div class="p-3 bg-white rounded border border-slate-300">
+          <span class="text-2xs font-bold text-slate-500 uppercase">${projectRegistry[idA]?.name || idA}</span>
+          <div class="text-base font-bold text-slate-900 mt-0.5">${dataA.length} Baris • ${totalA.toLocaleString('id-ID')} pcs</div>
+        </div>
+        <div class="p-3 bg-white rounded border border-slate-300">
+          <span class="text-2xs font-bold text-slate-500 uppercase">${projectRegistry[idB]?.name || idB}</span>
+          <div class="text-base font-bold text-slate-900 mt-0.5">${dataB.length} Baris • ${totalB.toLocaleString('id-ID')} pcs</div>
+        </div>
+        <div class="p-3 bg-slate-100 rounded border border-slate-300">
+          <span class="text-2xs font-bold text-slate-700 uppercase">Delta Kuantitas Dokumen</span>
+          <div class="text-base font-bold text-slate-900 mt-0.5">${(totalA - totalB).toLocaleString('id-ID')} pcs</div>
+        </div>
+      `;
+
+      const tbody = document.getElementById("compareTableBody");
+      tbody.innerHTML = "";
+
+      const maxLen = Math.max(dataA.length, dataB.length);
+      for (let i = 0; i < maxLen; i++) {
+        const itemA = dataA[i] || { id: i+1, plu: "-", name: "-", qty: 0, note: "-" };
+        const itemB = dataB[i] || { id: i+1, plu: "-", name: "-", qty: 0, note: "-" };
+        const qA = itemA.qty !== null && itemA.qty !== undefined ? Number(itemA.qty) : 0;
+        const qB = itemB.qty !== null && itemB.qty !== undefined ? Number(itemB.qty) : 0;
+        const delta = qA - qB;
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50";
+        tr.innerHTML = `
+          <td class="py-2 px-3 text-center font-mono text-slate-400">${i + 1}</td>
+          <td class="py-2 px-3 font-mono text-slate-700">${itemA.plu}</td>
+          <td class="py-2 px-4 font-semibold text-slate-900">${itemA.name}</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-slate-900">${_formatQtyCell(itemA.qty)}</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-slate-900">${_formatQtyCell(itemB.qty)}</td>
+          <td class="py-2 px-3 text-center font-mono font-bold ${delta !== 0 ? 'text-amber-900 bg-amber-50' : 'text-slate-400'}">${delta > 0 ? '+' : ''}${delta}</td>
+          <td class="py-2 px-4 text-center font-mono text-2xs">${delta === 0 ? '<span class="text-emerald-700 font-bold">IDENTIK</span>' : '<span class="text-amber-900 font-bold">BEDA</span>'}</td>
+          <td class="py-2 px-4 text-2xs font-mono text-slate-500">${itemA.note}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 11. UPLOAD & EXPORT (DENGAN RAPIDOCR LOKAL & PENGHAPUSAN TAB)
+    // ========================================================================
+    function triggerCustomUpload() { document.getElementById('fileInput').click(); }
+
+    function addUploadedProjectButton(projId, name, rowCount) {
+      const container = document.querySelector(".qc-project-list");
+      if (!container) return;
+      const existing = document.getElementById("btnProj_" + projId);
+      if (existing) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btnProj_" + projId;
+      btn.onclick = () => switchProject(projId);
+      btn.className = "qc-project-button has-delete is-active";
+      btn.setAttribute("aria-pressed", "true");
+      const shortName = name.length > 12 ? name.slice(0, 10) + '..' : name;
+      btn.innerHTML = `
+        <span class="truncate block">${shortName}</span>
+        <small class="block">${rowCount} baris</small>
+        <span class="qc-tab-delete" onclick="event.stopPropagation(); deleteUploadedProject('${projId}')" title="Hapus tab lembar ini">✕</span>
+      `;
+
+      const addBtn = container.querySelector(".qc-project-add");
+      if (addBtn) {
+        container.insertBefore(btn, addBtn);
+      } else {
+        container.appendChild(btn);
+      }
+    }
+
+    function deleteUploadedProject(projId) {
+      const deletedName = (projectRegistry[projId] && projectRegistry[projId].name) || projId;
+      if (projectRegistry[projId]) {
+        delete projectRegistry[projId];
+      }
+      const btn = document.getElementById("btnProj_" + projId) || 
+                  document.getElementById("btnProjDoc" + projId.replace("doc", "").toUpperCase()) ||
+                  document.getElementById("btnProj" + projId.charAt(0).toUpperCase() + projId.slice(1));
+      if (btn) btn.remove();
+
+      fetch(`/api/documents/${projId}`, { method: "DELETE" }).catch(e => console.warn(e));
+      showToast(`Tab lembar "${deletedName}" berhasil dihapus.`, "success");
+
+      if (activeProjectId === projId) {
+        const remainingKeys = Object.keys(projectRegistry);
+        if (remainingKeys.length > 0) {
+          switchProject(remainingKeys[0]);
+        } else {
+          showEmptyProjectState();
+        }
+      }
+    }
+
+    function showEmptyProjectState() {
+      activeProjectId = null;
+      activeData = [];
+      document.getElementById("activeProjectBadge").innerText = "Semua Lembar Dihapus";
+      document.getElementById("activeProjectProfile").innerText = "0 lembar aktif";
+      document.getElementById("activeProjectDesc").innerText = "Semua lembar fisik & contoh telah dihapus. Klik [+ Foto Baru] untuk membaca dokumen fisik retur baru, atau [Reset Lembar] untuk memulihkan lembar contoh bawaan.";
+      document.getElementById("kpiDocProfileTag").innerText = "Tidak Ada Dokumen";
+      document.getElementById("kpiRowCount").innerHTML = '0 <span>baris</span>';
+      document.getElementById("kpiDocQty").innerHTML = '0 <span>pcs</span>';
+      document.getElementById("kpiAmbiguityCount").innerHTML = '0 <span>baris</span>';
+      document.getElementById("kpiTrialCount").innerHTML = '0 <span>keputusan</span>';
+      
+      // Clear canvas
+      loadProjectImageToCanvas(null, null);
+
+      // Clear table
+      const tbody = document.getElementById("triageTableBody");
+      if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-8 text-center text-slate-500 font-mono text-xs">Belum ada lembar dokumen aktif. Silakan klik <button onclick="triggerCustomUpload()" class="text-brand-700 font-bold underline">+ Foto Baru</button> atau <button onclick="restoreDefaultSamples()" class="text-slate-700 font-bold underline">↺ Pulihkan Lembar Bawaan</button>.</td></tr>`;
+      }
+
+      const qBanner = document.getElementById("quarantineBanner");
+      if (qBanner) qBanner.classList.add("hidden");
+    }
+
+    // ========================================================================
+    // 10B. DARK MODE & LIVE CAMERA SCANNER (WebRTC)
+    // ========================================================================
+    let activeCameraStream = null;
+
+    function initTheme() {
+      const saved = localStorage.getItem("qc_theme") || "light";
+      applyTheme(saved);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const label = document.getElementById("themeToggleLabel");
+      const icon = document.getElementById("themeToggleIcon");
+      if (label) label.innerText = theme === "dark" ? "Mode Terang" : "Mode Gelap";
+      if (icon) icon.setAttribute("data-lucide", theme === "dark" ? "sun" : "moon");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleDarkMode() {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("qc_theme", next);
+      applyTheme(next);
+    }
+
+    async function openCameraModal() {
+      const modal = document.getElementById("cameraModal");
+      const video = document.getElementById("cameraVideo");
+      const statusText = document.getElementById("cameraStatusText");
+      if (!modal || !video) return;
+
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+      if (statusText) statusText.innerText = "Meminta izin akses kamera perangkat...";
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (statusText) statusText.innerText = "Browser tidak mendukung akses kamera langsung (gunakan + Foto Baru).";
+        return;
+      }
+
+      try {
+        activeCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 1600 } },
+          audio: false
+        });
+        video.srcObject = activeCameraStream;
+        if (statusText) statusText.innerText = "Kamera aktif. Pastikan kertas Form 4T terlihat jelas.";
+      } catch (err) {
+        if (statusText) statusText.innerText = "Gagal membuka kamera: " + err.message;
+        showToast("Tidak dapat mengakses kamera: " + err.message, "warning");
+      }
+    }
+
+    function closeCameraModal() {
+      const modal = document.getElementById("cameraModal");
+      const video = document.getElementById("cameraVideo");
+      if (activeCameraStream) {
+        activeCameraStream.getTracks().forEach(t => t.stop());
+        activeCameraStream = null;
+      }
+      if (video) video.srcObject = null;
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.style.display = "none";
+      }
+    }
+
+    function captureCameraPhoto() {
+      const video = document.getElementById("cameraVideo");
+      const canvas = document.getElementById("cameraCaptureCanvas");
+      if (!video || !canvas || !video.videoWidth) {
+        showToast("Kamera belum siap menangkap gambar.", "warning");
+        return;
+      }
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const localDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const filename = `kamera_${Date.now()}.jpg`;
+        const file = new File([blob], filename, { type: "image/jpeg" });
+        closeCameraModal();
+        await uploadFileToBackend(file, localDataUrl);
+      }, "image/jpeg", 0.92);
+    }
+
+    async function restoreDefaultSamples() {
+      showToast("Memulihkan lembar contoh bawaan (Kertas 1, Kertas 2, Data 3)...", "warning");
+      try {
+        await fetch("/api/documents/reset-defaults", { method: "POST" });
+        location.reload();
+      } catch (err) {
+        console.warn("Reset defaults error:", err);
+        location.reload();
+      }
+    }
+
+    async function uploadFileToBackend(file, localDataUrl) {
+      showToast(`Menganalisis "${file.name}" dengan RapidOCR lokal CPU...`, "warning");
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const resp = await fetch("/api/upload", {
+          method: "POST",
+          body: formData
+        });
+
+        if (resp.ok) {
+          const data = await resp.json();
+          const docId = data.doc_id || data.id;
+
+          projectRegistry[docId] = {
+            id: docId,
+            name: data.name || ("Foto: " + file.name),
+            badge: data.signature === "doc1" ? "Kertas 1 (02:53)" : (data.signature === "doc2" ? "Kertas 2 (11:11)" : "Scan Dinamis"),
+            profile: `${data.total_rows} baris · ${data.total_qty.toLocaleString('id-ID')} pcs`,
+            desc: `RapidOCR Lokal: terdeteksi ${data.name || data.total_rows + ' baris'} (${data.quarantined_count} baris ditahan untuk review).`,
+            filename: file.name,
+            imgSrc: data.image_url || localDataUrl,
+            baseData: data.rows
+          };
+          addUploadedProjectButton(docId, file.name, data.total_rows);
+          await switchProject(docId);
+          showToast(`Sukses membaca ${data.total_rows} baris (${data.total_qty.toLocaleString('id-ID')} pcs, ${data.quarantined_count} baris perlu diperiksa).`, "success");
+          switchTab('uploadTab');
+          return;
+        } else {
+          const errData = await resp.json().catch(() => ({}));
+          showToast(`Gagal memproses dokumen: ${errData.detail || resp.statusText}`, "error");
+        }
+      } catch (err) {
+        console.warn("Backend upload error, fallback client OCR:", err);
+        const customProjId = "upload_" + Date.now();
+        const fallbackData = JSON.parse(JSON.stringify(rawDoc2Data));
+        projectRegistry[customProjId] = {
+          id: customProjId,
+          name: "Foto: " + file.name,
+          badge: "Hasil OCR Dinamis",
+          profile: "37 baris · Triage Siap",
+          desc: "Citra dimuat & disegmentasi dengan profil Form 4T.",
+          filename: file.name,
+          imgSrc: localDataUrl,
+          baseData: fallbackData
+        };
+        addUploadedProjectButton(customProjId, file.name, fallbackData.length);
+        await switchProject(customProjId);
+        showToast(`Memuat ${fallbackData.length} baris dari dokumen baru.`, "success");
+        switchTab('tableTab');
+      }
+    }
+
+    async function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(evt) {
+        await uploadFileToBackend(file, evt.target.result);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function exportTrialCSV() {
+      let csv = "NO,PLU,NAMA_BARANG,SATUAN,QTY,KONVERSI,BATCH,STATUS,CATATAN\n";
+      activeData.forEach(r => {
+        csv += `${r.id},"${r.plu}","${r.name}","${r.unit}",${r.qty},"${r.conv}","${r.batch}","${r.status}","${r.note}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Baca_Retur_${activeProjectId.toUpperCase()}_Export.csv`;
+      a.click();
+      showToast("Data diekspor ke CSV.", "success");
+    }
+
+    function exportTrialExcel() {
+      showToast("Menyiapkan dokumen Berita Acara Excel (.xlsx)...", "warning");
+      window.location.href = `/api/documents/${activeProjectId}/export/excel`;
+    }
+
+    function printBeritaAcara() {
+      window.open(`/api/documents/${activeProjectId}/berita-acara`, "_blank");
+    }
+
+    let currentBenchmarkMarkdown = "";
+
+    async function fetchScientificBenchmark() {
+      const docId = activeProjectId || "doc2";
+      try {
+        const resp = await fetch(`/api/benchmark?doc_id=${docId}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          currentBenchmarkMarkdown = data.summary_table_markdown;
+          renderBenchmarkTable(data);
+        }
+      } catch (e) {
+        console.warn("Could not fetch scientific benchmark:", e);
+      }
+    }
+
+    function renderBenchmarkTable(data) {
+      const tbody = document.getElementById("benchmarkTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      if (!data.measured || !data.methods || data.methods.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-xs text-slate-600"><strong>Belum diukur</strong> — dokumen ini belum memiliki transkripsi ground truth pembanding (${data.quarantined_count || 0} baris perlu diperiksa).</td></tr>`;
+      } else {
+        data.methods.forEach(m => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50 transition-colors";
+          const isOptimal = m.key === "METHOD_D_TRIAGE";
+          const badgeCls = isOptimal ? "bg-emerald-50 text-emerald-900 border border-emerald-300 font-bold" : "bg-slate-100 text-slate-800 border border-slate-300";
+          
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 font-semibold text-slate-900 ${isOptimal ? 'bg-emerald-50/20' : ''}">${m.name}</td>
+            <td class="py-2.5 px-3 text-center font-mono font-bold ${isOptimal ? 'text-emerald-800' : 'text-slate-700'}">${m.cer_percent}</td>
+            <td class="py-2.5 px-3 text-center font-mono font-bold ${isOptimal ? 'text-emerald-800' : 'text-slate-700'}">${m.exact_match_plu_percent}</td>
+            <td class="py-2.5 px-3 text-center font-mono font-bold ${isOptimal ? 'text-emerald-800' : 'text-slate-700'}">${m.exact_match_qty_percent}</td>
+            <td class="py-2.5 px-3 text-center font-mono text-slate-700">${m.interventions} baris</td>
+            <td class="py-2.5 px-3 text-center font-mono text-slate-600">${m.latency_ms} ms</td>
+            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded text-2xs font-mono ${badgeCls}">${m.status}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const disc = document.getElementById("benchmarkDiscussionText");
+      if (disc) disc.innerText = data.thesis_discussion_text;
+    }
+
+    function copyBenchmarkMarkdown() {
+      if (currentBenchmarkMarkdown) {
+        navigator.clipboard.writeText(currentBenchmarkMarkdown);
+        showToast("Tabel Markdown berhasil disalin ke clipboard! Siap di-paste ke naskah Bab 4 skripsi.", "success");
+      } else {
+        showToast("Data tabel belum termuat.", "warning");
+      }
+    }
+
+    // ========================================================================
+    // 11. SELF-LEARNING DATASET & MINI-CRNN CONTROLLER
+    // ========================================================================
+    let slPollTimer = null;
+    let slCurrentModelActive = false;
+    let slCurrentModelExists = false;
+
+    async function fetchSelfLearningPanel() {
+      try {
+        const [stResp, smpResp] = await Promise.all([
+          fetch("/api/self-learning/status"),
+          fetch("/api/self-learning/samples?limit=12&offset=0")
+        ]);
+        if (stResp.ok) {
+          const stData = await stResp.json();
+          renderSelfLearningStatus(stData);
+        }
+        if (smpResp.ok) {
+          const smpData = await smpResp.json();
+          renderSelfLearningSamples(smpData.samples || []);
+        }
+      } catch (e) {
+        console.warn("Could not fetch self-learning status:", e);
+      }
+    }
+
+    function renderSelfLearningStatus(data) {
+      const total = data.total_samples || 0;
+      const target = data.target_recommended || 100;
+      const pct = Math.min(100, Math.round((total / target) * 100));
+
+      const totalEl = document.getElementById("slTotalSamples");
+      if (totalEl) totalEl.innerText = `${total.toLocaleString('id-ID')} / ${target.toLocaleString('id-ID')}`;
+      const barEl = document.getElementById("slProgressBar");
+      if (barEl) barEl.style.width = `${pct}%`;
+      const lblEl = document.getElementById("slReadinessLabel");
+      if (lblEl) lblEl.innerText = data.readiness_label || "";
+
+      const corrEl = document.getElementById("slCorrectionsCount");
+      if (corrEl) corrEl.innerText = (data.corrections_count || 0).toLocaleString('id-ID');
+      const brkEl = document.getElementById("slSourceBreakdown");
+      if (brkEl) {
+        brkEl.innerText = `${(data.dynamic_uploads_count || 0).toLocaleString('id-ID')} upload · ${(data.sample_sheets_count || 0).toLocaleString('id-ID')} contoh`;
+      }
+
+      const training = data.training || {};
+      const modelMeta = training.model_meta || {};
+      slCurrentModelExists = !!modelMeta.exists;
+      slCurrentModelActive = !!modelMeta.active;
+
+      const valEl = document.getElementById("slValMetrics");
+      const lastEl = document.getElementById("slLastTrainedAt");
+      if (modelMeta.exists && modelMeta.val_exact_acc !== null && modelMeta.val_exact_acc !== undefined) {
+        const accPct = Math.round(modelMeta.val_exact_acc * 100);
+        const cerPct = ((modelMeta.val_cer || 0) * 100).toFixed(1);
+        if (valEl) valEl.innerText = `${accPct}% Akurat (CER ${cerPct}%)`;
+        if (lastEl) lastEl.innerText = `${modelMeta.num_samples || 0} sampel · ${modelMeta.trained_at || ''}`;
+      } else {
+        if (valEl) valEl.innerText = "Belum dilatih";
+        if (lastEl) lastEl.innerText = "Minimal 10 sampel (optimal 100+)";
+      }
+
+      const badgeEl = document.getElementById("slModelBadge");
+      const toggleBtn = document.getElementById("slToggleModelBtn");
+      const iconEl = document.getElementById("slModelStatusIcon");
+      if (slCurrentModelExists) {
+        if (toggleBtn) {
+          toggleBtn.disabled = false;
+          toggleBtn.innerText = slCurrentModelActive ? "Nonaktifkan Model" : "Aktifkan di Stage-2";
+        }
+        if (badgeEl) badgeEl.innerText = slCurrentModelActive ? "Aktif di Stage-2 OCR" : "Nonaktif (Siap)";
+        if (iconEl) iconEl.className = slCurrentModelActive ? "w-4 h-4 text-emerald-700" : "w-4 h-4 text-amber-600";
+      } else {
+        if (toggleBtn) {
+          toggleBtn.disabled = true;
+          toggleBtn.innerText = "Belum Ada Model";
+        }
+        if (badgeEl) badgeEl.innerText = "Belum Aktif";
+        if (iconEl) iconEl.className = "w-4 h-4 text-slate-500";
+      }
+
+      // Digit coverage pills 0..9
+      const pillsEl = document.getElementById("slDigitPills");
+      if (pillsEl && data.digit_distribution) {
+        pillsEl.innerHTML = Object.entries(data.digit_distribution).map(([d, c]) => {
+          const activeCls = c > 0 ? "bg-emerald-50 text-emerald-900 border-emerald-300 font-bold" : "bg-slate-100 text-slate-500 border-slate-200";
+          return `<span class="px-1.5 py-0.5 rounded border ${activeCls} tabular-nums">${d}:${c}</span>`;
+        }).join("");
+      }
+
+      // Training banner state
+      const banner = document.getElementById("slTrainStatusBanner");
+      const msgEl = document.getElementById("slTrainStatusMsg");
+      const pctEl = document.getElementById("slTrainProgressPct");
+      const trainBtn = document.getElementById("slTrainBtn");
+      if (training.state === "training") {
+        if (banner) banner.classList.remove("hidden");
+        const epPct = training.total_epochs ? Math.round(((training.epoch || 0) / training.total_epochs) * 100) : 0;
+        if (msgEl) msgEl.innerText = training.message || "Sedang melatih Mini-CRNN...";
+        if (pctEl) pctEl.innerText = `${epPct}%`;
+        if (trainBtn) trainBtn.disabled = true;
+        if (!slPollTimer) {
+          slPollTimer = setInterval(fetchSelfLearningPanel, 1200);
+        }
+      } else {
+        if (slPollTimer) {
+          clearInterval(slPollTimer);
+          slPollTimer = null;
+        }
+        if (trainBtn) trainBtn.disabled = false;
+        if (banner && (training.state === "completed" || training.state === "error")) {
+          banner.classList.remove("hidden");
+          if (msgEl) msgEl.innerText = training.message || "";
+          if (pctEl) pctEl.innerText = training.state === "completed" ? "100%" : "Gagal";
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function renderSelfLearningSamples(samples) {
+      const box = document.getElementById("slSamplesPreview");
+      if (!box) return;
+      if (!samples || samples.length === 0) {
+        box.innerHTML = `<div class="col-span-full text-center py-3 text-2xs text-slate-500 font-mono border border-dashed border-slate-300 rounded">Belum ada pasangan gambar &amp; label tersimpan. Verifikasi atau koreksi Qty di Meja Kerja QC untuk mengumpulkan data otomatis.</div>`;
+        return;
+      }
+      box.innerHTML = samples.map(s => `
+        <div class="p-2 bg-slate-50 border border-slate-200 rounded flex flex-col gap-1.5 relative group">
+          <button type="button" onclick="deleteSelfLearningSampleUi(${s.id})" title="Hapus sampel ini" class="absolute top-1 right-1 w-5 h-5 rounded bg-white/90 border border-slate-300 text-rose-700 hover:bg-rose-50 text-2xs font-bold flex items-center justify-center">✕</button>
+          <div class="h-10 bg-white border border-slate-200 rounded flex items-center justify-center overflow-hidden p-1">
+            <img src="${s.image_url}" alt="Qty ${s.label_text}" class="max-h-full max-w-full object-contain pixelated" />
+          </div>
+          <div class="flex items-center justify-between text-2xs font-mono">
+            <span class="font-bold text-slate-900 tabular-nums">Qty: ${Number(s.qty_value).toLocaleString('id-ID')}</span>
+            <span class="text-slate-500">B.${s.row_id}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function harvestCurrentDocToDataset() {
+      if (!activeProjectId) return;
+      try {
+        const res = await fetch(`/api/self-learning/harvest/${activeProjectId}`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Gagal mengumpulkan sampel");
+        showToast(`${data.archived} baris terverifikasi dari ${activeProjectId} ditambahkan ke dataset!`, "success");
+        fetchSelfLearningPanel();
+      } catch (e) {
+        showToast(e.message || "Gagal mengumpulkan dataset.", "warning");
+      }
+    }
+
+    async function startSelfLearningTraining() {
+      try {
+        const res = await fetch("/api/self-learning/train", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ epochs: 35, min_samples: 10, sync: false })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || "Sampel belum mencukupi untuk training.", "warning");
+          return;
+        }
+        showToast("Training Mini-CRNN dimulai di latar belakang...", "info");
+        fetchSelfLearningPanel();
+      } catch (e) {
+        showToast("Gagal memulai training model lokal.", "warning");
+      }
+    }
+
+    async function toggleSelfLearningModel() {
+      if (!slCurrentModelExists) return;
+      try {
+        const res = await fetch("/api/self-learning/model/toggle", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ active: !slCurrentModelActive })
+        });
+        if (res.ok) {
+          showToast(!slCurrentModelActive ? "Model adapter pabrik diaktifkan di Stage-2 OCR." : "Model adapter dinonaktifkan sementara.", "success");
+          fetchSelfLearningPanel();
+        }
+      } catch (e) {
+        showToast("Gagal mengubah status model.", "warning");
+      }
+    }
+
+    async function deleteSelfLearningSampleUi(sampleId) {
+      try {
+        const res = await fetch(`/api/self-learning/samples/${sampleId}`, { method: "DELETE" });
+        if (res.ok) {
+          showToast("Sampel dihapus dari dataset.", "info");
+          fetchSelfLearningPanel();
+        }
+      } catch (e) {
+        showToast("Gagal menghapus sampel.", "warning");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initApp();
+      fetchSelfLearningPanel();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Form 4T Layout Detector Config (YOLO11n / YOLO12n -> ONNX INT8)
+# Train locally with:
+#   yolo detect train model=yolo11n.pt data=models/vision_crnn_burik/yolo_form4t.yaml imgsz=1024 epochs=80
+#   yolo export model=runs/detect/train/weights/best.pt format=onnx opset=12 simplify=True
+
+path: dataset/yolo_form4t
+train: images/train
+val: images/val
+
+names:
+  0: table_body
+  1: row_strip
+  2: qty_cell
+  3: total_box

@@ -1,0 +1,48 @@
+{
+  "split_mode": "doc_group_split",
+  "pretrain_epochs": 0,
+  "pretrain_samples": 0,
+  "external_samples": 0,
+  "train_count": 2418,
+  "val_count": 720,
+  "test_count": 605,
+  "train_exact_acc": 0.9575,
+  "val_exact_acc": 0.7583,
+  "val_cer": 0.1694,
+  "test_exact_acc": 0.8281,
+  "test_cer": 0.1033,
+  "high_conf_precision": 0.9741,
+  "top_confusions": [
+    {
+      "gt": "56",
+      "pred": "86",
+      "count": 4
+    },
+    {
+      "gt": "117",
+      "pred": "197",
+      "count": 4
+    },
+    {
+      "gt": "28",
+      "pred": "26",
+      "count": 3
+    },
+    {
+      "gt": "74",
+      "pred": "70",
+      "count": 3
+    },
+    {
+      "gt": "66",
+      "pred": "68",
+      "count": 2
+    },
+    {
+      "gt": "49",
+      "pred": "48",
+      "count": 2
+    }
+  ],
+  "epochs": 28
+}
